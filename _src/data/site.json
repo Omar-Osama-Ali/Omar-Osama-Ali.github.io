@@ -1,0 +1,40 @@
+{
+  "name": "Omar Osama",
+  "url": "https://omar-osama-ali.github.io",
+  "tagline": "Thoughtful digital work, built with clarity.",
+  "lang": "en",
+  "location": {"locality": "Cairo", "country": "EG", "countryName": "Egypt"},
+  "languages": ["Arabic", "English"],
+  "positioning": "Building thoughtful digital experiences and practical solutions through technology, creativity, and AI.",
+  "standardDescription": "Omar Osama is a student and independent digital creator based in Cairo, Egypt, interested in web development, visual communication, digital experiences and generative AI.",
+  "nav": [
+    {"label": "Home", "path": "/"},
+    {"label": "About", "path": "/about/"},
+    {"label": "What I Do", "path": "/what-i-do/"},
+    {"label": "Portfolio", "path": "/portfolio/"},
+    {"label": "Contact", "path": "/contact/"}
+  ],
+  "areas": [
+    {"id": "web", "title": "Web development and digital experiences", "line": "Planning, building and publishing responsive multi-page websites in HTML, CSS and JavaScript.", "level": "Demonstrated in projects"},
+    {"id": "visual", "title": "Visual communication and brand identity", "line": "Visual identity, typography, layout and graphics that keep a project consistent.", "level": "Reported in projects"},
+    {"id": "ai", "title": "AI-assisted creative work", "line": "Generative AI and prompt engineering as part of a creative workflow.", "level": "Exploring"},
+    {"id": "interactive", "title": "Interactive digital projects", "line": "Browser games and interactive learning experiences that run without installation.", "level": "Demonstrated in projects"},
+    {"id": "planning", "title": "Project planning and digital delivery", "line": "Turning a brief into structure, content and a published result.", "level": "Applied across projects"}
+  ],
+  "approach": [
+    {"title": "Clarity before execution", "text": "Understand what the project needs to say and who it is for before choosing a layout or writing code. A clear brief saves more time than a fast start.", "seen": "In Ahmed & Myriam, every event detail sits in one configuration block, so the page can be changed without hunting through the code."},
+    {"title": "Function and appearance together", "text": "A page should look considered and also work: readable on a phone, quick to load, easy to navigate. One without the other is unfinished.", "seen": "FLAGVERSE gives the main Play action the most space on a small screen and keeps navigation within thumb reach."},
+    {"title": "Attention to detail", "text": "Spacing, alignment, alt text, states and small wording choices decide whether something feels trustworthy. They are checked, not assumed.", "seen": "Bio Community adds loading and error states, an accessible image viewer and reduced-motion support."},
+    {"title": "Consistency across the project", "text": "Colors, type, components and tone should follow one system, so every page feels like part of the same thing.", "seen": "Bio Community carries one green and cream identity from the website to its posters and QR cards (reported)."},
+    {"title": "Practical creativity", "text": "Ideas are worth keeping when they help someone use or understand the work. Effects added only to look complicated are left out.", "seen": "Local Chess keeps the interface quiet so the board is the only strong visual element."},
+    {"title": "End-to-end thinking", "text": "A project is not done at the mockup. It runs from the first idea and structure through building, refinement and publishing.", "seen": "Every project here is published through GitHub Pages and has a public repository."},
+    {"title": "Accuracy and honesty", "text": "Say what was actually built and what was actually done. Limits are stated plainly instead of hidden.", "seen": "Bustan Al-Daad is presented as a first playable version, in line with its own README."}
+  ],
+  "interests": ["Websites and front-end development", "Digital products", "Interactive browser experiences", "Brand identity and graphic design", "Generative AI and prompt engineering", "Creative automation", "UI and UX fundamentals", "Educational technology and digital learning resources"],
+  "tech": [
+    {"group": "Seen in project code", "items": ["HTML5", "CSS3", "JavaScript (vanilla and ES modules)", "Three.js (WebGL)", "D3 and TopoJSON", "Python static page generation", "localStorage"]},
+    {"group": "Publishing and platforms", "items": ["GitHub", "GitHub Pages"]},
+    {"group": "Design and creative tools", "items": ["Canva", "Photoshop", "PowerPoint", "Google Slides", "Generative AI tools", "Prompt engineering"]},
+    {"group": "Also reported", "items": ["Node.js", "npm"]}
+  ]
+}

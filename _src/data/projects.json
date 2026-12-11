@@ -1,0 +1,515 @@
+[
+  {
+    "slug": "elsayed-ellakka",
+    "name": "ElSayed Ellakka",
+    "category": "Professional website",
+    "status": "Live",
+    "statusNote": "Reported as completed. Repository last updated November 2026.",
+    "intro": "A professional website that gives an individual a clear digital presence: a structured biography, areas of work and direct ways to make contact, available in six languages.",
+    "short": "A multilingual professional website with a structured biography, services and contact routes.",
+    "role": [
+      "Website planning",
+      "UI/UX layout and visual hierarchy",
+      "Responsive implementation",
+      "Front-end development",
+      "Deployment"
+    ],
+    "purpose": "To establish a credible digital presence for one person: present who he is and what he offers in a calm, formal layout, and give visitors a direct way to reach him.",
+    "overview": "The site presents a professional profile, services and engagement areas in an executive style, with a restrained navy and gold identity that belongs to the project, not to this portfolio. The page structure is built around a short opening, a biography, service areas and a contact route, so a first-time visitor can understand the profile quickly.",
+    "features": [
+      "Structured biography and service areas",
+      "Formal visual presentation with clear hierarchy",
+      "Contact and inquiry routes, including a WhatsApp action",
+      "Language selector with six languages: English, Arabic, Chinese, Korean, French and Urdu",
+      "Responsive layouts for phone, tablet and desktop"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages",
+      "Python (static page generator)"
+    ],
+    "details": [
+      "Pages are pre-rendered by a small Python script with one dictionary per language, so the content is present in the HTML instead of being injected by JavaScript.",
+      "Each language has its own folder and page, and the repository includes a sitemap, robots file, llms.txt file and a custom 404 page.",
+      "Typography pairs a high-contrast serif for headings with a clean sans-serif for text, which suits the formal tone of the profile."
+    ],
+    "images": [
+      {
+        "file": "elsayed-ellakka/desktop.webp",
+        "w": 830,
+        "h": 900,
+        "alt": "Left side of the ElSayed Ellakka home screen: navigation bar with a language selector, the name in large navy capitals, a title line and two contact buttons.",
+        "caption": "Home screen, desktop. The portrait on the right of the page is cropped out of this view."
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/ElSayed-Ellakka/",
+    "repo": "https://github.com/Omar-Osama-Ali/ElSayed-Ellakka",
+    "palette": [
+      "#142536",
+      "#B69A62",
+      "#F5F4F0"
+    ],
+    "paletteNote": "Navy, gold and warm off-white, from the project's own stylesheet.",
+    "variant": "portrait",
+    "related": [
+      "ahmed-myriam",
+      "bio-community"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Completed status",
+        "Description as a professional website"
+      ],
+      "seen": [
+        "Six language folders (en, ar, zh, ko, fr, ur)",
+        "Python build script with per-language dictionaries",
+        "sitemap, robots, llms.txt and 404 files",
+        "Language selector and WhatsApp button on the home screen"
+      ],
+      "unconfirmed": [
+        "Relationship with the person the site represents (client, personal or other)",
+        "Whether the project was paid",
+        "Which parts were written by hand",
+        "Any measurable outcome"
+      ]
+    }
+  },
+  {
+    "slug": "bio-community",
+    "name": "Bio Community",
+    "category": "Educational platform",
+    "status": "Live",
+    "statusNote": "Reported as actively maintained. Repository last updated December 2026.",
+    "tagline": "Where Biology Comes to Life.",
+    "intro": "An educational website for a school biology community and Science Club, bringing videos, microscope observations and community activities into one place.",
+    "short": "A multi-page educational site for a school biology community and Science Club.",
+    "role": [
+      "Website structure",
+      "Visual identity",
+      "Front-end development",
+      "Posters and QR cards",
+      "Educational content organization",
+      "Video and tutorial materials"
+    ],
+    "purpose": "To centralize educational resources, student initiatives, science activities and community information so members can find them in one organized place.",
+    "overview": "The site is organized into a home page, an about page, experiments, a microscopic world section, community activities and a video library with a page for each video. The identity uses forest green and cream with a serif for headings, which gives it a distinct, biology-minded character. Posters and QR cards extend the same identity into physical school materials and connect them back to the website.",
+    "features": [
+      "Biology-inspired visual identity",
+      "Topic navigation across experiments, microscopy, activities and videos",
+      "Educational videos, each with its own detail page",
+      "Microscope images with neutral observation labels and an accessible image viewer",
+      "Posters and QR cards that link physical materials to the site (reported)",
+      "Mobile-first layout with loading and error states and reduced-motion support"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages",
+      "Graphic design tools"
+    ],
+    "details": [
+      "Published content is managed in JSON files, so videos and sections can be updated without rewriting page markup.",
+      "Videos use native playback, and the repository holds three published videos, with no placeholder entries.",
+      "The repository documents its own accessibility and UX checks in separate reports."
+    ],
+    "images": [
+      {
+        "file": "bio-community/desktop.webp",
+        "w": 1400,
+        "h": 544,
+        "alt": "Bio Community home page: the headline Discover. Explore. Experiment. in dark green on a cream background beside the hand-drawn Bio Community logo.",
+        "caption": "Home page hero, desktop."
+      },
+      {
+        "file": "bio-community/mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "Bio Community home page on a phone, showing the logo, navigation and headline.",
+        "caption": "Home page, mobile.",
+        "phone": true
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Bio-Community/",
+    "repo": "https://github.com/Omar-Osama-Ali/Bio-Community",
+    "palette": [
+      "#243B2A",
+      "#A8B39A",
+      "#F4F1D9"
+    ],
+    "paletteNote": "Forest green, sage and cream, from the project's own stylesheet.",
+    "variant": "wide",
+    "related": [
+      "bustan-al-daad",
+      "ahmed-myriam"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Actively maintained status",
+        "Posters and QR cards",
+        "Link between printed materials and the site"
+      ],
+      "seen": [
+        "Home, about, activities, experiments, microscopy and shorts pages",
+        "Three video pages with MP4 files",
+        "JSON content files and a README describing them",
+        "Loading and error states, reduced-motion support, image viewer"
+      ],
+      "unconfirmed": [
+        "Whether it is an official school project or a personal one",
+        "Team structure",
+        "Student engagement or learning outcomes (none are claimed)"
+      ]
+    }
+  },
+  {
+    "slug": "flagverse",
+    "name": "FLAGVERSE",
+    "category": "Browser game",
+    "status": "Live",
+    "statusNote": "Reported as live and playable. Repository last updated September 2026.",
+    "intro": "A mobile-first geography game built in plain JavaScript, where players identify country flags and test what they know about the world.",
+    "short": "A mobile-first browser geography game centered on identifying country flags.",
+    "role": [
+      "Game concept and design",
+      "Front-end development",
+      "Game logic",
+      "Interface design",
+      "State management",
+      "User feedback"
+    ],
+    "purpose": "To make learning world geography quick and playable on a phone: short rounds, immediate feedback and visible progress.",
+    "overview": "FLAGVERSE opens on a simple home screen with one dominant Play action, a way to choose a mode and a map to explore. Rounds draw randomized questions from a country database, validate each answer and give feedback through score and streak tracking. The dark interface with a single warm accent is the game's own identity.",
+    "features": [
+      "Dynamic flag presentation with randomized multiple-choice questions",
+      "Answer validation with score, streak and progress feedback",
+      "More than flags: the repository also describes capitals, continents, borders and an interactive map",
+      "A country database that covers 195 entries, with difficulty levels",
+      "Saved progress and settings in the browser, with no account",
+      "Responsive layout with a bottom navigation bar on phones"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "D3 and TopoJSON (map)",
+      "GitHub Pages"
+    ],
+    "details": [
+      "The code is split into focused modules for game state, scoring, question generation, the map, storage and the interface, and there is no build step.",
+      "Scoring takes streaks, speed and difficulty into account.",
+      "Progress is stored only in the browser through localStorage. Flag images and map data load from public content delivery services."
+    ],
+    "images": [
+      {
+        "file": "flagverse/mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "FLAGVERSE home screen on a phone: a dark interface with the headline Test your knowledge of the world, a large gold Play Now button, mode and map buttons, and a bottom navigation bar.",
+        "caption": "Home screen, mobile.",
+        "phone": true
+      },
+      {
+        "file": "flagverse/quiz-mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "A FLAGVERSE question screen on a phone with four answer options, a question counter and a timer. The flag image is absent in this capture.",
+        "caption": "A question screen, mobile. Flag images are loaded from an external service and are missing in this capture.",
+        "phone": true
+      },
+      {
+        "file": "flagverse/desktop.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "FLAGVERSE home screen on a desktop-width window.",
+        "caption": "Home screen, desktop width."
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Game/",
+    "repo": "https://github.com/Omar-Osama-Ali/Game",
+    "palette": [
+      "#0A0A0B",
+      "#D8AD55",
+      "#F2EFE9"
+    ],
+    "paletteNote": "Near-black and gold, from the game's own stylesheet.",
+    "variant": "dark",
+    "related": [
+      "local-chess",
+      "bustan-al-daad"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Live and playable status"
+      ],
+      "seen": [
+        "Modules for game, scoring, questions, map, storage and UI",
+        "A 195-entry country database",
+        "D3 and TopoJSON map code",
+        "localStorage progress"
+      ],
+      "unconfirmed": [
+        "Features beyond flags are described in the repository README but were not played through for this site",
+        "Multiplayer or leaderboard features are not claimed"
+      ]
+    }
+  },
+  {
+    "slug": "bustan-al-daad",
+    "name": "Bustan Al-Daad",
+    "arabicName": "بستان الضاد",
+    "category": "Interactive experience",
+    "status": "In development",
+    "statusNote": "The repository describes a first playable version and was last updated December 2026.",
+    "intro": "An experimental, Arabic-language 3D garden where players explore a small world and answer questions about Arabic language concepts.",
+    "short": "An experimental Arabic right-to-left 3D garden game for exploring language concepts.",
+    "role": [
+      "Concept development",
+      "3D environment integration",
+      "Arabic interface and typography",
+      "Front-end development",
+      "Visual and performance refinement"
+    ],
+    "purpose": "To explore how a language-learning activity can feel like walking through a garden: answering questions helps a tree grow, so progress becomes something you can see.",
+    "overview": "Bustan Al-Daad is a first playable version, not a finished learning platform. A start screen introduces the idea in Arabic, then a low-poly 3D garden lets the player walk between four activity locations and answer starter questions. The interface is right-to-left throughout and set in Arabic typefaces.",
+    "features": [
+      "Interactive 3D garden with camera control and walking movement",
+      "Four activity locations with a starter bank of multiple-choice questions",
+      "Educational interface overlays and dialogs",
+      "Tree growth tied to correct answers",
+      "Arabic typography and full right-to-left layout",
+      "Keyboard controls on desktop and an on-screen direction pad on phones"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES modules)",
+      "Three.js (WebGL)",
+      "GitHub Pages"
+    ],
+    "details": [
+      "The 3D world is built from procedural low-poly geometry. Custom models, textures and audio are not part of this version.",
+      "Progress is saved only in the browser. The project has no registration, analytics or external API.",
+      "The README lists its own limitations, including a small question bank that still needs subject-matter review before it is expanded."
+    ],
+    "images": [
+      {
+        "file": "bustan-al-daad/desktop.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "Bustan Al-Daad start screen on desktop: a large Arabic title in dark green on a cream panel, an Arabic tagline, a start button, and a stylized tree under arches on a green gradient.",
+        "caption": "Start screen, desktop. The 3D scene itself could not load in this capture."
+      },
+      {
+        "file": "bustan-al-daad/mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "Bustan Al-Daad start screen on a phone.",
+        "caption": "Start screen, mobile.",
+        "phone": true
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Bustan-Al-Daad/",
+    "repo": "https://github.com/Omar-Osama-Ali/Bustan-Al-Daad",
+    "palette": [
+      "#23392F",
+      "#C9B896",
+      "#F5F3EB"
+    ],
+    "paletteNote": "Deep green, sandstone and cream, from the project's own stylesheet.",
+    "variant": "rtl",
+    "related": [
+      "bio-community",
+      "flagverse"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Concept and visual refinement"
+      ],
+      "seen": [
+        "README calling it a first playable version",
+        "ES module structure",
+        "Three.js loaded from a CDN",
+        "Four activity locations",
+        "localStorage progress",
+        "Arabic right-to-left shell"
+      ],
+      "unconfirmed": [
+        "Current live behavior of the 3D scene (it could not be loaded for this site)",
+        "Any 3D libraries beyond Three.js",
+        "It is not described as a completed educational platform"
+      ]
+    }
+  },
+  {
+    "slug": "local-chess",
+    "name": "Local Chess",
+    "category": "Browser game",
+    "status": "Live",
+    "statusNote": "Reported as completed. Repository last updated September 2026.",
+    "intro": "A two-player chess game for one device. You set up the board, hand over the screen and play, with no accounts and no connection to an opponent required.",
+    "short": "Two-player chess on one device, with board themes, piece sets and optional clocks.",
+    "role": [
+      "Front-end development",
+      "Board rendering",
+      "Move validation",
+      "Turn management",
+      "Interface and board styling"
+    ],
+    "purpose": "To provide a simple pass-and-play chess board that works anywhere a browser does, without sign-up or an online opponent.",
+    "overview": "Local Chess opens with a plain statement of what it is: two players, one board. A setup screen lets players enter optional names and choose a board theme, a piece set and a time control before the game starts. The whole game is a single self-contained HTML file.",
+    "features": [
+      "Chessboard interface with turn switching",
+      "Move validation and move highlighting",
+      "Check, checkmate and draw detection",
+      "The code also contains logic for castling, en passant, promotion, stalemate, insufficient material and repetition",
+      "Six board themes and five piece sets",
+      "Optional time controls and optional player names",
+      "Responsive layout"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "details": [
+      "Everything lives in one index.html file of about 70 KB, with inline CSS and JavaScript and no external game dependencies.",
+      "An automatic pass-and-play option rotates the board after each move, so each player sees it from their own side.",
+      "The interface is dark and quiet, so the board is the only strong visual element."
+    ],
+    "images": [
+      {
+        "file": "local-chess/desktop.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "Local Chess landing screen: a small checkered board above the headline Two players. One board. and a gold Play local chess button on a near-black background.",
+        "caption": "Landing screen, desktop."
+      },
+      {
+        "file": "local-chess/setup.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "Local Chess game setup screen listing optional player names, six board themes, five piece sets and time control options.",
+        "caption": "Game setup, desktop."
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Chess/",
+    "repo": "https://github.com/Omar-Osama-Ali/Chess",
+    "palette": [
+      "#0E0E0C",
+      "#C9A24B",
+      "#E8DFC9"
+    ],
+    "paletteNote": "Near-black, gold and tan board squares, from the game's own code.",
+    "variant": "plain",
+    "related": [
+      "flagverse",
+      "bustan-al-daad"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Completed status",
+        "Check, checkmate and draw detection"
+      ],
+      "seen": [
+        "Single index.html file",
+        "Code for castling, en passant, promotion, stalemate, insufficient material and repetition",
+        "Board theme, piece set and time control setup screen"
+      ],
+      "unconfirmed": [
+        "Full correctness of every chess rule has not been tested for this site",
+        "No computer opponent, online play or advanced features are claimed"
+      ]
+    }
+  },
+  {
+    "slug": "ahmed-myriam",
+    "name": "Ahmed & Myriam",
+    "category": "Event website",
+    "status": "Live",
+    "statusNote": "Reported as a live event showcase. Repository last updated October 2026.",
+    "intro": "A personalized wedding invitation website, designed to be opened on a phone and to give guests the essential information in a calm, single-page flow.",
+    "short": "A personalized, mobile-friendly event invitation website.",
+    "role": [
+      "Website visual direction",
+      "Theme and typography",
+      "Layout",
+      "Front-end implementation",
+      "Mobile experience"
+    ],
+    "purpose": "To replace a plain message with an invitation that feels designed for the occasion, and that guests can read and answer from their phones.",
+    "overview": "The invitation opens on a sand-toned screen with the couple's names and an Enter button, then scrolls through the event details. The visual direction is inspired by the architecture of a historic Cairo landmark, with serif display type for the names and a clean sans-serif for details.",
+    "features": [
+      "Personalized event presentation with an opening screen",
+      "Event information, schedule and venue details",
+      "Countdown to the event",
+      "A guest answer form that prepares a WhatsApp message",
+      "An add-to-calendar action",
+      "Optional music and a mobile-first layout"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "details": [
+      "Fonts are bundled with the project, so the page does not depend on an external font service.",
+      "All event details sit in one configuration block at the top of the script, which makes the page easy to adapt.",
+      "There is no backend. The answer form only opens WhatsApp with a ready-written message, and it cannot confirm that a guest pressed Send."
+    ],
+    "images": [
+      {
+        "file": "ahmed-myriam/desktop.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "Ahmed and Myriam invitation opening screen: the names in spaced serif capitals, a decorative arch outline, and an Enter invitation button on a sand background.",
+        "caption": "Opening screen, desktop."
+      },
+      {
+        "file": "ahmed-myriam/mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "The invitation opening screen on a phone.",
+        "caption": "Opening screen, mobile.",
+        "phone": true
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Myriam-Ahmed/",
+    "repo": "https://github.com/Omar-Osama-Ali/Myriam-Ahmed",
+    "palette": [
+      "#24211C",
+      "#CFAE68",
+      "#C9B896"
+    ],
+    "paletteNote": "Dark ink, gold and sandstone, from the project's own stylesheet.",
+    "variant": "sand",
+    "related": [
+      "elsayed-ellakka",
+      "bio-community"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Live event showcase status"
+      ],
+      "seen": [
+        "Countdown, schedule, venue link, add-to-calendar and WhatsApp answer form in the README and code",
+        "Bundled fonts with licences",
+        "No backend"
+      ],
+      "unconfirmed": [
+        "Whether this is personal, family or client work",
+        "Event and guest details are deliberately not reproduced on this site"
+      ]
+    }
+  }
+]

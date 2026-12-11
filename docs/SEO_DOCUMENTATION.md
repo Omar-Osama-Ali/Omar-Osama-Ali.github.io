@@ -1,0 +1,2 @@
+# SEO documentation
+Every page has a unique title ("Page | Omar Osama"), unique description under 175 characters, canonical URL, Open Graph and Twitter tags, a 1200x630 image, lang="en", one H1 and JSON-LD (Person, WebSite, WebPage types, CollectionPage, ContactPage, CreativeWork and BreadcrumbList for projects). No jobTitle, organization, awards, ratings or reviews are declared. sitemap.xml lists 12 URLs; 404 is noindex. robots.txt allows all and links the sitemap. No claim is made that search engines or AI systems will index the site.

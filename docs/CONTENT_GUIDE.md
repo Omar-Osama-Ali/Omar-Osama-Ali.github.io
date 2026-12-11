@@ -1,0 +1,2 @@
+# Content guide
+Voice: clear, direct, practical. First person on the site, third person in documentation. Never use the em dash. Name is always Omar Osama. Every project claim carries one of three labels: reported, seen in code, not confirmed. Do not add clients, statistics, awards, skill ratings, school details or unapproved contact details. Do not call a project client or paid work until Omar confirms.

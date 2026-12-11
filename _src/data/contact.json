@@ -1,0 +1,10 @@
+{
+  "_readme": "Single source for public contact details. A channel is shown only when approved is true AND value is set. Add the exact value and set approved to true. Nothing else in the site needs editing.",
+  "channels": [
+    {"id": "github", "label": "GitHub", "value": "https://github.com/Omar-Osama-Ali", "href": "https://github.com/Omar-Osama-Ali", "display": "github.com/Omar-Osama-Ali", "approved": true, "note": "Public profile and all project repositories."},
+    {"id": "email", "label": "Email", "value": null, "prefix": "mailto:", "approved": false, "note": "Direct email."},
+    {"id": "linkedin", "label": "LinkedIn", "value": null, "prefix": "", "approved": false, "note": "Professional profile."},
+    {"id": "whatsapp", "label": "WhatsApp", "value": null, "prefix": "https://wa.me/", "approved": false, "note": "Digits only, international format."},
+    {"id": "phone", "label": "Phone", "value": null, "prefix": "tel:", "approved": false, "note": "Call."}
+  ]
+}

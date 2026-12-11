@@ -1,0 +1,20 @@
+# Technical documentation
+## Structure
+- `_src/build.py` builds every page, sitemap.xml, robots.txt, llms.txt, llms-full.txt, docs/AI_PROJECT_INDEX.md and docs/projects/*.md.
+- `_src/data/site.json`, `projects.json`, `contact.json` hold all content.
+- `assets/css/site.css`, `assets/js/site.js` (about 1 KB, menu and year only), `assets/fonts/`, `assets/img/`.
+- Generated HTML sits at the repository root. `_src/node_modules` is only for fonts and axe-core and must not be committed.
+## Commands
+`python3 _src/build.py` regenerates everything. The build fails if an em dash appears in any output.
+## Update project content
+Edit `_src/data/projects.json`, run the build, commit.
+## Replace screenshots
+Put a WebP file in `assets/img/projects/{slug}/`, update `file`, `w`, `h`, `alt` in projects.json, rebuild. Optionally add `assets/img/og/{slug}.jpg` at 1200x630.
+## Update contact details
+Edit `_src/data/contact.json`: set `value` and `approved: true` for a channel. It then appears on the contact page, home contact band, footer, structured data (GitHub and LinkedIn only) and llms files.
+## Deploy
+This is a user site (omar-osama-ali.github.io). Copy the folder contents (excluding `_src/node_modules`) to the repository root, commit, push. Settings, Pages, deploy from branch main, root.
+## Privacy
+No analytics, cookies, forms, third-party requests or API keys. Fonts are self-hosted.
+## Testing performed
+Playwright at 375px and 1440px: no console errors, no failed requests, no horizontal overflow, all images load; axe-core with zero violations on 13 pages; internal links resolved; mobile menu and Escape; reduced motion. External project links could not be requested from the build environment. Lighthouse was not run, so no scores are claimed.
