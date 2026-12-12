@@ -11,6 +11,7 @@ Omar Osama is a personal website and portfolio. The public name is "Omar Osama".
 - [Approach](https://omar-osama-ali.github.io/approach/): seven working principles
 - [Portfolio](https://omar-osama-ali.github.io/portfolio/): "Projects I have built", six projects in a fixed order with equal weight
 - [Contact](https://omar-osama-ali.github.io/contact/): public contact routes
+- Policies: [Privacy](https://omar-osama-ali.github.io/privacy.html), [Terms](https://omar-osama-ali.github.io/terms.html), [Cookies](https://omar-osama-ali.github.io/cookies.html), [Refunds](https://omar-osama-ali.github.io/refund.html)
 
 ## Projects (six, in site order; each is known by a descriptive heading and a secondary project name)
 - [Educational Biology Platform](https://omar-osama-ali.github.io/portfolio/bio-community/): project name "Bio Community". A multi-page educational site for a school biology community and Science Club. Live: https://omar-osama-ali.github.io/Bio-Community/ Repository: https://github.com/Omar-Osama-Ali/Bio-Community
