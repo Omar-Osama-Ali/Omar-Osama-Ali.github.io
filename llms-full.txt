@@ -1,6 +1,6 @@
 # Omar Osama | full AI-readable description
 
-Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-11.
+Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-12.
 
 ## 1. Identity overview
 Public name: Omar Osama. Base: Cairo, Egypt. Languages: Arabic and English. Omar Osama is a student and independent digital creator based in Cairo, Egypt, interested in web development, visual communication, digital experiences and generative AI.
@@ -8,7 +8,8 @@ The GitHub account handle is Omar-Osama-Ali. It is not a display name.
 
 ## 2. Positioning
 Tagline: Thoughtful digital work, built with clarity.
-Hero statement (proposed wording, not a credential): Building thoughtful digital experiences and practical solutions through technology, creativity, and AI.
+Visual identity: official logo (two-tone angular mark, divider, name "Omar Osama") with palette Deep Petrol #294653, Muted Teal #668A87, Warm Ivory #F5F3ED, Soft Slate #78858A, Charcoal #30383B, Pale Sage #DCE5DF.
+Hero statement (proposed wording, not a credential): I build websites and interactive digital experiences, design visual identities and interfaces, and explore AI-assisted creative work.
 The site presents an individual. It does not represent an agency, company or team.
 
 ## 3. About
@@ -31,13 +32,13 @@ No proficiency ratings exist. Technologies are listed by where they appear.
 The group 'Also reported' is owner-reported and not visible in the six project repositories.
 
 ## 6. Working approach
-- Clarity before execution: Understand what the project needs to say and who it is for before choosing a layout or writing code. A clear brief saves more time than a fast start. Where it shows: In Ahmed & Myriam, every event detail sits in one configuration block, so the page can be changed without hunting through the code.
-- Function and appearance together: A page should look considered and also work: readable on a phone, quick to load, easy to navigate. One without the other is unfinished. Where it shows: FLAGVERSE gives the main Play action the most space on a small screen and keeps navigation within thumb reach.
-- Attention to detail: Spacing, alignment, alt text, states and small wording choices decide whether something feels trustworthy. They are checked, not assumed. Where it shows: Bio Community adds loading and error states, an accessible image viewer and reduced-motion support.
-- Consistency across the project: Colors, type, components and tone should follow one system, so every page feels like part of the same thing. Where it shows: Bio Community carries one green and cream identity from the website to its posters and QR cards (reported).
-- Practical creativity: Ideas are worth keeping when they help someone use or understand the work. Effects added only to look complicated are left out. Where it shows: Local Chess keeps the interface quiet so the board is the only strong visual element.
+- Clarity before execution: Understand what the project needs to say and who it is for before choosing a layout or writing code. A clear brief saves more time than a fast start. Where it shows: In the personalized event website, every event detail sits in one configuration block, so the page can be changed without hunting through the code.
+- Function and appearance together: A page should look considered and also work: readable on a phone, quick to load, easy to navigate. One without the other is unfinished. Where it shows: The flag guessing game gives the main Play action the most space on a small screen and keeps navigation within thumb reach.
+- Attention to detail: Spacing, alignment, alt text, states and small wording choices decide whether something feels trustworthy. They are checked, not assumed. Where it shows: The educational biology platform adds loading and error states, an accessible image viewer and reduced-motion support.
+- Consistency across the project: Colors, type, components and tone should follow one system, so every page feels like part of the same thing. Where it shows: The educational biology platform carries one green and cream identity from the website to its posters and QR cards (reported).
+- Practical creativity: Ideas are worth keeping when they help someone use or understand the work. Effects added only to look complicated are left out. Where it shows: The two-player chess game keeps the interface quiet so the board is the only strong visual element.
 - End-to-end thinking: A project is not done at the mockup. It runs from the first idea and structure through building, refinement and publishing. Where it shows: Every project here is published through GitHub Pages and has a public repository.
-- Accuracy and honesty: Say what was actually built and what was actually done. Limits are stated plainly instead of hidden. Where it shows: Bustan Al-Daad is presented as a first playable version, in line with its own README.
+- Accuracy and honesty: Say what was actually built and what was actually done. Limits are stated plainly instead of hidden. Where it shows: The Arabic learning experience is presented as a first playable version, in line with its own README.
 
 ## 7. Education context
 Omar is a student. School name, grade and other educational identifiers are intentionally not published.
@@ -46,31 +47,16 @@ Omar is a student. School name, grade and other educational identifiers are inte
 Websites and front-end development; Digital products; Interactive browser experiences; Brand identity and graphic design; Generative AI and prompt engineering; Creative automation; UI and UX fundamentals; Educational technology and digital learning resources.
 
 ## 9. Project inventory
-1. ElSayed Ellakka (Professional website, Live)
-2. Bio Community (Educational platform, Live)
-3. FLAGVERSE (Browser game, Live)
-4. Bustan Al-Daad (Interactive experience, In development)
-5. Local Chess (Browser game, Live)
-6. Ahmed & Myriam (Event website, Live)
+1. Educational Biology Platform (project name: Bio Community; Educational platform; Live)
+2. Interactive Arabic Learning Experience (project name: Bustan Al-Daad; Interactive experience; In development)
+3. Browser-Based Flag Guessing Game (project name: FLAGVERSE; Browser game; Live)
+4. Local Two-Player Chess Game (project name: Local Chess; Browser game; Live)
+5. Personalized Event Website (project name: Ahmed & Myriam; Event website; Live)
+6. Professional Personal Website (project name: ElSayed Ellakka; Professional website; Live)
 
 ## 10. Individual project summaries
 
-### ElSayed Ellakka
-Category: Professional website
-Status: Live. Reported as completed. Repository last updated November 2026.
-Case study: https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/
-Live site: https://omar-osama-ali.github.io/ElSayed-Ellakka/
-Repository: https://github.com/Omar-Osama-Ali/ElSayed-Ellakka
-Summary: A professional website that gives an individual a clear digital presence: a structured biography, areas of work and direct ways to make contact, available in six languages.
-Purpose: To establish a credible digital presence for one person: present who he is and what he offers in a calm, formal layout, and give visitors a direct way to reach him.
-Reported contribution: Website planning; UI/UX layout and visual hierarchy; Responsive implementation; Front-end development; Deployment
-Technologies: HTML5, CSS3, JavaScript, GitHub Pages, Python (static page generator)
-Features: Structured biography and service areas; Formal visual presentation with clear hierarchy; Contact and inquiry routes, including a WhatsApp action; Language selector with six languages: English, Arabic, Chinese, Korean, French and Urdu; Responsive layouts for phone, tablet and desktop
-Reported by Omar: Role and contribution list; Completed status; Description as a professional website
-Seen in code or on screen: Six language folders (en, ar, zh, ko, fr, ur); Python build script with per-language dictionaries; sitemap, robots, llms.txt and 404 files; Language selector and WhatsApp button on the home screen
-Not confirmed: Relationship with the person the site represents (client, personal or other); Whether the project was paid; Which parts were written by hand; Any measurable outcome
-
-### Bio Community
+### Educational Biology Platform (project name: Bio Community)
 Category: Educational platform
 Status: Live. Reported as actively maintained. Repository last updated December 2026.
 Case study: https://omar-osama-ali.github.io/portfolio/bio-community/
@@ -85,22 +71,7 @@ Reported by Omar: Role and contribution list; Actively maintained status; Poster
 Seen in code or on screen: Home, about, activities, experiments, microscopy and shorts pages; Three video pages with MP4 files; JSON content files and a README describing them; Loading and error states, reduced-motion support, image viewer
 Not confirmed: Whether it is an official school project or a personal one; Team structure; Student engagement or learning outcomes (none are claimed)
 
-### FLAGVERSE
-Category: Browser game
-Status: Live. Reported as live and playable. Repository last updated September 2026.
-Case study: https://omar-osama-ali.github.io/portfolio/flagverse/
-Live site: https://omar-osama-ali.github.io/Game/
-Repository: https://github.com/Omar-Osama-Ali/Game
-Summary: A mobile-first geography game built in plain JavaScript, where players identify country flags and test what they know about the world.
-Purpose: To make learning world geography quick and playable on a phone: short rounds, immediate feedback and visible progress.
-Reported contribution: Game concept and design; Front-end development; Game logic; Interface design; State management; User feedback
-Technologies: HTML5, CSS3, Vanilla JavaScript, D3 and TopoJSON (map), GitHub Pages
-Features: Dynamic flag presentation with randomized multiple-choice questions; Answer validation with score, streak and progress feedback; More than flags: the repository also describes capitals, continents, borders and an interactive map; A country database that covers 195 entries, with difficulty levels; Saved progress and settings in the browser, with no account; Responsive layout with a bottom navigation bar on phones
-Reported by Omar: Role and contribution list; Live and playable status
-Seen in code or on screen: Modules for game, scoring, questions, map, storage and UI; A 195-entry country database; D3 and TopoJSON map code; localStorage progress
-Not confirmed: Features beyond flags are described in the repository README but were not played through for this site; Multiplayer or leaderboard features are not claimed
-
-### Bustan Al-Daad (بستان الضاد)
+### Interactive Arabic Learning Experience (project name: Bustan Al-Daad) (بستان الضاد)
 Category: Interactive experience
 Status: In development. The repository describes a first playable version and was last updated December 2026.
 Case study: https://omar-osama-ali.github.io/portfolio/bustan-al-daad/
@@ -115,7 +86,22 @@ Reported by Omar: Role and contribution list; Concept and visual refinement
 Seen in code or on screen: README calling it a first playable version; ES module structure; Three.js loaded from a CDN; Four activity locations; localStorage progress; Arabic right-to-left shell
 Not confirmed: Current live behavior of the 3D scene (it could not be loaded for this site); Any 3D libraries beyond Three.js; It is not described as a completed educational platform
 
-### Local Chess
+### Browser-Based Flag Guessing Game (project name: FLAGVERSE)
+Category: Browser game
+Status: Live. Reported as live and playable. Repository last updated September 2026.
+Case study: https://omar-osama-ali.github.io/portfolio/flagverse/
+Live site: https://omar-osama-ali.github.io/Game/
+Repository: https://github.com/Omar-Osama-Ali/Game
+Summary: A mobile-first geography game built in plain JavaScript, where players identify country flags and test what they know about the world.
+Purpose: To make learning world geography quick and playable on a phone: short rounds, immediate feedback and visible progress.
+Reported contribution: Game concept and design; Front-end development; Game logic; Interface design; State management; User feedback
+Technologies: HTML5, CSS3, Vanilla JavaScript, D3 and TopoJSON (map), GitHub Pages
+Features: Dynamic flag presentation with randomized multiple-choice questions; Answer validation with score, streak and progress feedback; More than flags: the repository also describes capitals, continents, borders and an interactive map; A country database that covers 195 entries, with difficulty levels; Saved progress and settings in the browser, with no account; Responsive layout with a bottom navigation bar on phones
+Reported by Omar: Role and contribution list; Live and playable status
+Seen in code or on screen: Modules for game, scoring, questions, map, storage and UI; A 195-entry country database; D3 and TopoJSON map code; localStorage progress
+Not confirmed: Features beyond flags are described in the repository README but were not played through for this site; Multiplayer or leaderboard features are not claimed
+
+### Local Two-Player Chess Game (project name: Local Chess)
 Category: Browser game
 Status: Live. Reported as completed. Repository last updated September 2026.
 Case study: https://omar-osama-ali.github.io/portfolio/local-chess/
@@ -125,12 +111,12 @@ Summary: A two-player chess game for one device. You set up the board, hand over
 Purpose: To provide a simple pass-and-play chess board that works anywhere a browser does, without sign-up or an online opponent.
 Reported contribution: Front-end development; Board rendering; Move validation; Turn management; Interface and board styling
 Technologies: HTML5, CSS3, JavaScript, GitHub Pages
-Features: Chessboard interface with turn switching; Move validation and move highlighting; Check, checkmate and draw detection; The code also contains logic for castling, en passant, promotion, stalemate, insufficient material and repetition; Six board themes and five piece sets; Optional time controls and optional player names; Responsive layout
+Features: Chessboard interface with turn switching; Move validation and move highlighting; Check and checkmate detection (checkmate confirmed in a test game), plus draw handling; The code also contains logic for castling, en passant, promotion, stalemate, insufficient material and repetition; Six board themes and five piece sets; Optional time controls and optional player names; Responsive layout
 Reported by Omar: Role and contribution list; Completed status; Check, checkmate and draw detection
-Seen in code or on screen: Single index.html file; Code for castling, en passant, promotion, stalemate, insufficient material and repetition; Board theme, piece set and time control setup screen
-Not confirmed: Full correctness of every chess rule has not been tested for this site; No computer opponent, online play or advanced features are claimed
+Seen in code or on screen: Single index.html file; Code for castling, en passant, promotion, stalemate, insufficient material and repetition; Board theme, piece set and time control setup screen; Played through in a browser on 2026-12-11: a fool's mate sequence ended with check and then a checkmate result screen
+Not confirmed: Draw rules, castling, en passant and promotion exist in the code but were not play-tested; No computer opponent, online play or advanced features are claimed
 
-### Ahmed & Myriam
+### Personalized Event Website (project name: Ahmed & Myriam)
 Category: Event website
 Status: Live. Reported as a live event showcase. Repository last updated October 2026.
 Case study: https://omar-osama-ali.github.io/portfolio/ahmed-myriam/
@@ -145,7 +131,26 @@ Reported by Omar: Role and contribution list; Live event showcase status
 Seen in code or on screen: Countdown, schedule, venue link, add-to-calendar and WhatsApp answer form in the README and code; Bundled fonts with licences; No backend
 Not confirmed: Whether this is personal, family or client work; Event and guest details are deliberately not reproduced on this site
 
+### Professional Personal Website (project name: ElSayed Ellakka)
+Category: Professional website
+Status: Live. Reported as completed. Repository last updated November 2026.
+Case study: https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/
+Live site: https://omar-osama-ali.github.io/ElSayed-Ellakka/
+Repository: https://github.com/Omar-Osama-Ali/ElSayed-Ellakka
+Summary: A professional website that gives an individual a clear digital presence: a structured biography, areas of work and direct ways to make contact, available in six languages.
+Purpose: To establish a credible digital presence for one person: present who he is and what he offers in a calm, formal layout, and give visitors a direct way to reach him.
+Reported contribution: Website planning; UI/UX layout and visual hierarchy; Responsive implementation; Front-end development; Deployment
+Technologies: HTML5, CSS3, JavaScript, GitHub Pages, Python (static page generator)
+Features: Structured biography and service areas; Formal visual presentation with clear hierarchy; Contact and inquiry routes, including a WhatsApp action; Language selector with six languages: English, Arabic, Chinese, Korean, French and Urdu; Responsive layouts for phone, tablet and desktop
+Reported by Omar: Role and contribution list; Completed status; Description as a professional website
+Seen in code or on screen: Six language folders (en, ar, zh, ko, fr, ur); Python build script with per-language dictionaries; sitemap, robots, llms.txt and 404 files; Language selector and WhatsApp button on the home screen
+Not confirmed: Relationship with the person the site represents (client, personal or other); Whether the project was paid; Which parts were written by hand; Any measurable outcome
+
 ## 11. Contact routes
+- Phone: tel:+201200140223
+- WhatsApp: https://wa.me/201200140223
+- Email: mailto:omar.osama2011@yahoo.com
+- LinkedIn: https://www.linkedin.com/in/omar-osama-476351339
 - GitHub: https://github.com/Omar-Osama-Ali
 Page: https://omar-osama-ali.github.io/contact/
 
@@ -155,12 +160,12 @@ Page: https://omar-osama-ali.github.io/contact/
 - https://omar-osama-ali.github.io/what-i-do/
 - https://omar-osama-ali.github.io/approach/
 - https://omar-osama-ali.github.io/portfolio/
-- https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/
 - https://omar-osama-ali.github.io/portfolio/bio-community/
-- https://omar-osama-ali.github.io/portfolio/flagverse/
 - https://omar-osama-ali.github.io/portfolio/bustan-al-daad/
+- https://omar-osama-ali.github.io/portfolio/flagverse/
 - https://omar-osama-ali.github.io/portfolio/local-chess/
 - https://omar-osama-ali.github.io/portfolio/ahmed-myriam/
+- https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/
 - https://omar-osama-ali.github.io/contact/
 
 ## 13. Documentation index
