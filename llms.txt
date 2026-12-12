@@ -9,18 +9,22 @@ Omar Osama is a personal website and portfolio. The public name is "Omar Osama".
 - [About](https://omar-osama-ali.github.io/about/): background and interests
 - [What I Do](https://omar-osama-ali.github.io/what-i-do/): five areas, with the level of evidence for each
 - [Approach](https://omar-osama-ali.github.io/approach/): seven working principles
-- [Portfolio](https://omar-osama-ali.github.io/portfolio/): index of six projects
+- [Portfolio](https://omar-osama-ali.github.io/portfolio/): "Projects I have built", six projects in a fixed order with equal weight
 - [Contact](https://omar-osama-ali.github.io/contact/): public contact routes
 
-## Projects (six)
-- [ElSayed Ellakka](https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/): A multilingual professional website with a structured biography, services and contact routes. Live: https://omar-osama-ali.github.io/ElSayed-Ellakka/ Repository: https://github.com/Omar-Osama-Ali/ElSayed-Ellakka
-- [Bio Community](https://omar-osama-ali.github.io/portfolio/bio-community/): A multi-page educational site for a school biology community and Science Club. Live: https://omar-osama-ali.github.io/Bio-Community/ Repository: https://github.com/Omar-Osama-Ali/Bio-Community
-- [FLAGVERSE](https://omar-osama-ali.github.io/portfolio/flagverse/): A mobile-first browser geography game centered on identifying country flags. Live: https://omar-osama-ali.github.io/Game/ Repository: https://github.com/Omar-Osama-Ali/Game
-- [Bustan Al-Daad](https://omar-osama-ali.github.io/portfolio/bustan-al-daad/): An experimental Arabic right-to-left 3D garden game for exploring language concepts. Live: https://omar-osama-ali.github.io/Bustan-Al-Daad/ Repository: https://github.com/Omar-Osama-Ali/Bustan-Al-Daad
-- [Local Chess](https://omar-osama-ali.github.io/portfolio/local-chess/): Two-player chess on one device, with board themes, piece sets and optional clocks. Live: https://omar-osama-ali.github.io/Chess/ Repository: https://github.com/Omar-Osama-Ali/Chess
-- [Ahmed & Myriam](https://omar-osama-ali.github.io/portfolio/ahmed-myriam/): A personalized, mobile-friendly event invitation website. Live: https://omar-osama-ali.github.io/Myriam-Ahmed/ Repository: https://github.com/Omar-Osama-Ali/Myriam-Ahmed
+## Projects (six, in site order; each is known by a descriptive heading and a secondary project name)
+- [Educational Biology Platform](https://omar-osama-ali.github.io/portfolio/bio-community/): project name "Bio Community". A multi-page educational site for a school biology community and Science Club. Live: https://omar-osama-ali.github.io/Bio-Community/ Repository: https://github.com/Omar-Osama-Ali/Bio-Community
+- [Interactive Arabic Learning Experience](https://omar-osama-ali.github.io/portfolio/bustan-al-daad/): project name "Bustan Al-Daad". An experimental Arabic right-to-left 3D garden game for exploring language concepts. Live: https://omar-osama-ali.github.io/Bustan-Al-Daad/ Repository: https://github.com/Omar-Osama-Ali/Bustan-Al-Daad
+- [Browser-Based Flag Guessing Game](https://omar-osama-ali.github.io/portfolio/flagverse/): project name "FLAGVERSE". A mobile-first browser geography game centered on identifying country flags. Live: https://omar-osama-ali.github.io/Game/ Repository: https://github.com/Omar-Osama-Ali/Game
+- [Local Two-Player Chess Game](https://omar-osama-ali.github.io/portfolio/local-chess/): project name "Local Chess". Two-player chess on one device, with board themes, piece sets and optional clocks. Live: https://omar-osama-ali.github.io/Chess/ Repository: https://github.com/Omar-Osama-Ali/Chess
+- [Personalized Event Website](https://omar-osama-ali.github.io/portfolio/ahmed-myriam/): project name "Ahmed & Myriam". A personalized, mobile-friendly event invitation website. Live: https://omar-osama-ali.github.io/Myriam-Ahmed/ Repository: https://github.com/Omar-Osama-Ali/Myriam-Ahmed
+- [Professional Personal Website](https://omar-osama-ali.github.io/portfolio/elsayed-ellakka/): project name "ElSayed Ellakka". A multilingual professional website with a structured biography, services and contact routes. Live: https://omar-osama-ali.github.io/ElSayed-Ellakka/ Repository: https://github.com/Omar-Osama-Ali/ElSayed-Ellakka
 
 ## Contact routes
+- Phone: tel:+201200140223
+- WhatsApp: https://wa.me/201200140223
+- Email: mailto:omar.osama2011@yahoo.com
+- LinkedIn: https://www.linkedin.com/in/omar-osama-476351339
 - GitHub: https://github.com/Omar-Osama-Ali
 Details are on the contact page.
 
