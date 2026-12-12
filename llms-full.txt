@@ -150,6 +150,7 @@ Not confirmed: Relationship with the person the site represents (client, persona
 - Phone: tel:+201200140223
 - WhatsApp: https://wa.me/201200140223
 - Email: mailto:omar.osama2011@yahoo.com
+- Second email: mailto:omar.osama.ali2011@gmail.com
 - LinkedIn: https://www.linkedin.com/in/omar-osama-476351339
 - GitHub: https://github.com/Omar-Osama-Ali
 Page: https://omar-osama-ali.github.io/contact/
