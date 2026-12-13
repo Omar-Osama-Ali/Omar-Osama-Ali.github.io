@@ -14,6 +14,9 @@ Put a WebP file in `assets/img/projects/{slug}/`, update `file`, `w`, `h`, `alt`
 Edit `_src/data/contact.json`: set `value` and `approved: true` for a channel. It then appears on the contact page, home contact band, footer, structured data (GitHub and LinkedIn only) and llms files.
 ## Deploy
 This is a user site (omar-osama-ali.github.io). Copy the folder contents (excluding `_src/node_modules`) to the repository root, commit, push. Settings, Pages, deploy from branch main, root.
+## Logo and icons
+The header logo is preloaded and not lazy-loaded; the footer logo is lazy-loaded. Head links: favicon.ico, 32px and 16px PNG, apple-touch-icon. There is no SVG favicon because the supplied logo files are PNG only. To replace a logo, put the new transparent PNG in `assets/brand/logo/` under the same name, or update the paths in `_src/build.py`.
+
 ## Privacy
 No analytics, cookies, forms, third-party requests or API keys. Fonts are self-hosted.
 ## Testing performed

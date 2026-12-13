@@ -1,4 +1,4 @@
-# Bio Community
+# Educational Biology Platform: Bio Community
 
 - Category: Educational platform
 - Status: Live. Reported as actively maintained. Repository last updated December 2026.
@@ -51,7 +51,7 @@ Reported by Omar:
 - Posters and QR cards
 - Link between printed materials and the site
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-11):
+Seen in the code or on screen (repository cloned and inspected 2026-12-13):
 - Home, about, activities, experiments, microscopy and shorts pages
 - Three video pages with MP4 files
 - JSON content files and a README describing them

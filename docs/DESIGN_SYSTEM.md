@@ -13,6 +13,9 @@ All tokens live at the top of `assets/css/site.css`.
 | --ink-soft | #4C595E | derived darker slate for small metadata so contrast passes 4.5:1 |
 The only non-brand color is --ink-soft, a darkened Soft Slate added because Soft Slate itself fails contrast for small text.
 
+## Logo
+Official logo images replace the text wordmark in the header (primary, light) and footer (dark background). Sizes: header 26px high, 21px under 30rem; footer 24px. Class `.brand`. The logo files carry their own two-tone colors, which sit alongside the site palette without adding any new site colors. See BRAND_OVERVIEW.md.
+
 ## Type
 Manrope 600/800 headings, DM Sans 400/500/700 body and interface, IBM Plex Mono 400/500 for metadata. Fluid scale: --t-xs to --t-display.
 

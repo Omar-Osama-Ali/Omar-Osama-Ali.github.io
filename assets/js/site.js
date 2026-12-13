@@ -15,7 +15,9 @@
     document.addEventListener("click", function (e) {
       if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) set(false);
     });
-    window.matchMedia("(min-width: 52.01rem)").addEventListener("change", function (m) { if (m.matches) set(false); });
+    var mq = window.matchMedia("(min-width: 60.01rem)");
+    var onMq = function (m) { if (m.matches) set(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
   }
   var y = document.querySelectorAll("[data-year]");
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();

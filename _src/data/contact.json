@@ -1,10 +1,60 @@
 {
   "_readme": "Single source for public contact details. A channel is shown only when approved is true AND value is set. Add the exact value and set approved to true. Nothing else in the site needs editing.",
   "channels": [
-    {"id": "github", "label": "GitHub", "value": "https://github.com/Omar-Osama-Ali", "href": "https://github.com/Omar-Osama-Ali", "display": "github.com/Omar-Osama-Ali", "approved": true, "note": "Public profile and all project repositories."},
-    {"id": "email", "label": "Email", "value": null, "prefix": "mailto:", "approved": false, "note": "Direct email."},
-    {"id": "linkedin", "label": "LinkedIn", "value": null, "prefix": "", "approved": false, "note": "Professional profile."},
-    {"id": "whatsapp", "label": "WhatsApp", "value": null, "prefix": "https://wa.me/", "approved": false, "note": "Digits only, international format."},
-    {"id": "phone", "label": "Phone", "value": null, "prefix": "tel:", "approved": false, "note": "Call."}
+    {
+      "id": "phone",
+      "label": "Phone",
+      "value": "+201200140223",
+      "prefix": "tel:",
+      "approved": true,
+      "note": "Call.",
+      "display": "+20 12 00140223"
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "value": "201200140223",
+      "prefix": "https://wa.me/",
+      "approved": true,
+      "note": "Message on WhatsApp",
+      "display": "+20 12 00140223"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "omar.osama2011@yahoo.com",
+      "prefix": "mailto:",
+      "approved": true,
+      "note": "Direct email.",
+      "display": "omar.osama2011@yahoo.com"
+    },
+    {
+      "id": "email2",
+      "label": "Second email",
+      "value": "omar.osama.ali2011@gmail.com",
+      "prefix": "mailto:",
+      "approved": true,
+      "note": "Second email.",
+      "display": "omar.osama.ali2011@gmail.com"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "https://www.linkedin.com/in/omar-osama-476351339",
+      "prefix": "",
+      "approved": true,
+      "note": "Professional profile.",
+      "href": "https://www.linkedin.com/in/omar-osama-476351339",
+      "display": "linkedin.com/in/omar-osama-476351339"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "https://github.com/Omar-Osama-Ali",
+      "href": "https://github.com/Omar-Osama-Ali",
+      "display": "github.com/Omar-Osama-Ali",
+      "approved": true,
+      "note": "Public profile and all project repositories."
+    }
   ]
 }

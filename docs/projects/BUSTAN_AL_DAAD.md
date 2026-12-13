@@ -1,4 +1,4 @@
-# Bustan Al-Daad (بستان الضاد)
+# Interactive Arabic Learning Experience: Bustan Al-Daad (بستان الضاد)
 
 - Category: Interactive experience
 - Status: In development. The repository describes a first playable version and was last updated December 2026.
@@ -48,7 +48,7 @@ Reported by Omar:
 - Role and contribution list
 - Concept and visual refinement
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-11):
+Seen in the code or on screen (repository cloned and inspected 2026-12-13):
 - README calling it a first playable version
 - ES module structure
 - Three.js loaded from a CDN

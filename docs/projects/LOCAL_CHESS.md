@@ -1,4 +1,4 @@
-# Local Chess
+# Local Two-Player Chess Game: Local Chess
 
 - Category: Browser game
 - Status: Live. Reported as completed. Repository last updated September 2026.
@@ -32,7 +32,7 @@ Local Chess opens with a plain statement of what it is: two players, one board. 
 ## Features
 - Chessboard interface with turn switching
 - Move validation and move highlighting
-- Check, checkmate and draw detection
+- Check and checkmate detection (checkmate confirmed in a test game), plus draw handling
 - The code also contains logic for castling, en passant, promotion, stalemate, insufficient material and repetition
 - Six board themes and five piece sets
 - Optional time controls and optional player names
@@ -49,13 +49,14 @@ Reported by Omar:
 - Completed status
 - Check, checkmate and draw detection
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-11):
+Seen in the code or on screen (repository cloned and inspected 2026-12-13):
 - Single index.html file
 - Code for castling, en passant, promotion, stalemate, insufficient material and repetition
 - Board theme, piece set and time control setup screen
+- Played through in a browser on 2026-12-11: a fool's mate sequence ended with check and then a checkmate result screen
 
 Not confirmed (do not state as fact):
-- Full correctness of every chess rule has not been tested for this site
+- Draw rules, castling, en passant and promotion exist in the code but were not play-tested
 - No computer opponent, online play or advanced features are claimed
 
 ## Screenshots

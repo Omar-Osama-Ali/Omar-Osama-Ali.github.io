@@ -1,83 +1,5 @@
 [
   {
-    "slug": "elsayed-ellakka",
-    "name": "ElSayed Ellakka",
-    "category": "Professional website",
-    "status": "Live",
-    "statusNote": "Reported as completed. Repository last updated November 2026.",
-    "intro": "A professional website that gives an individual a clear digital presence: a structured biography, areas of work and direct ways to make contact, available in six languages.",
-    "short": "A multilingual professional website with a structured biography, services and contact routes.",
-    "role": [
-      "Website planning",
-      "UI/UX layout and visual hierarchy",
-      "Responsive implementation",
-      "Front-end development",
-      "Deployment"
-    ],
-    "purpose": "To establish a credible digital presence for one person: present who he is and what he offers in a calm, formal layout, and give visitors a direct way to reach him.",
-    "overview": "The site presents a professional profile, services and engagement areas in an executive style, with a restrained navy and gold identity that belongs to the project, not to this portfolio. The page structure is built around a short opening, a biography, service areas and a contact route, so a first-time visitor can understand the profile quickly.",
-    "features": [
-      "Structured biography and service areas",
-      "Formal visual presentation with clear hierarchy",
-      "Contact and inquiry routes, including a WhatsApp action",
-      "Language selector with six languages: English, Arabic, Chinese, Korean, French and Urdu",
-      "Responsive layouts for phone, tablet and desktop"
-    ],
-    "tech": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "GitHub Pages",
-      "Python (static page generator)"
-    ],
-    "details": [
-      "Pages are pre-rendered by a small Python script with one dictionary per language, so the content is present in the HTML instead of being injected by JavaScript.",
-      "Each language has its own folder and page, and the repository includes a sitemap, robots file, llms.txt file and a custom 404 page.",
-      "Typography pairs a high-contrast serif for headings with a clean sans-serif for text, which suits the formal tone of the profile."
-    ],
-    "images": [
-      {
-        "file": "elsayed-ellakka/desktop.webp",
-        "w": 830,
-        "h": 900,
-        "alt": "Left side of the ElSayed Ellakka home screen: navigation bar with a language selector, the name in large navy capitals, a title line and two contact buttons.",
-        "caption": "Home screen, desktop. The portrait on the right of the page is cropped out of this view."
-      }
-    ],
-    "live": "https://omar-osama-ali.github.io/ElSayed-Ellakka/",
-    "repo": "https://github.com/Omar-Osama-Ali/ElSayed-Ellakka",
-    "palette": [
-      "#142536",
-      "#B69A62",
-      "#F5F4F0"
-    ],
-    "paletteNote": "Navy, gold and warm off-white, from the project's own stylesheet.",
-    "variant": "portrait",
-    "related": [
-      "ahmed-myriam",
-      "bio-community"
-    ],
-    "verification": {
-      "reported": [
-        "Role and contribution list",
-        "Completed status",
-        "Description as a professional website"
-      ],
-      "seen": [
-        "Six language folders (en, ar, zh, ko, fr, ur)",
-        "Python build script with per-language dictionaries",
-        "sitemap, robots, llms.txt and 404 files",
-        "Language selector and WhatsApp button on the home screen"
-      ],
-      "unconfirmed": [
-        "Relationship with the person the site represents (client, personal or other)",
-        "Whether the project was paid",
-        "Which parts were written by hand",
-        "Any measurable outcome"
-      ]
-    }
-  },
-  {
     "slug": "bio-community",
     "name": "Bio Community",
     "category": "Educational platform",
@@ -141,7 +63,6 @@
       "#F4F1D9"
     ],
     "paletteNote": "Forest green, sage and cream, from the project's own stylesheet.",
-    "variant": "wide",
     "related": [
       "bustan-al-daad",
       "ahmed-myriam"
@@ -164,7 +85,100 @@
         "Team structure",
         "Student engagement or learning outcomes (none are claimed)"
       ]
-    }
+    },
+    "headline": "Educational Biology Platform",
+    "cardDesc": "A website for a school biology community and Science Club, with experiments, microscope images and a library of educational videos.",
+    "cardImage": 0
+  },
+  {
+    "slug": "bustan-al-daad",
+    "name": "Bustan Al-Daad",
+    "arabicName": "بستان الضاد",
+    "category": "Interactive experience",
+    "status": "In development",
+    "statusNote": "The repository describes a first playable version and was last updated December 2026.",
+    "intro": "An experimental, Arabic-language 3D garden where players explore a small world and answer questions about Arabic language concepts.",
+    "short": "An experimental Arabic right-to-left 3D garden game for exploring language concepts.",
+    "role": [
+      "Concept development",
+      "3D environment integration",
+      "Arabic interface and typography",
+      "Front-end development",
+      "Visual and performance refinement"
+    ],
+    "purpose": "To explore how a language-learning activity can feel like walking through a garden: answering questions helps a tree grow, so progress becomes something you can see.",
+    "overview": "Bustan Al-Daad is a first playable version, not a finished learning platform. A start screen introduces the idea in Arabic, then a low-poly 3D garden lets the player walk between four activity locations and answer starter questions. The interface is right-to-left throughout and set in Arabic typefaces.",
+    "features": [
+      "Interactive 3D garden with camera control and walking movement",
+      "Four activity locations with a starter bank of multiple-choice questions",
+      "Educational interface overlays and dialogs",
+      "Tree growth tied to correct answers",
+      "Arabic typography and full right-to-left layout",
+      "Keyboard controls on desktop and an on-screen direction pad on phones"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES modules)",
+      "Three.js (WebGL)",
+      "GitHub Pages"
+    ],
+    "details": [
+      "The 3D world is built from procedural low-poly geometry. Custom models, textures and audio are not part of this version.",
+      "Progress is saved only in the browser. The project has no registration, analytics or external API.",
+      "The README lists its own limitations, including a small question bank that still needs subject-matter review before it is expanded."
+    ],
+    "images": [
+      {
+        "file": "bustan-al-daad/desktop.webp",
+        "w": 1400,
+        "h": 875,
+        "alt": "Bustan Al-Daad start screen on desktop: a large Arabic title in dark green on a cream panel, an Arabic tagline, a start button, and a stylized tree under arches on a green gradient.",
+        "caption": "Start screen, desktop. The 3D scene itself could not load in this capture."
+      },
+      {
+        "file": "bustan-al-daad/mobile.webp",
+        "w": 540,
+        "h": 1168,
+        "alt": "Bustan Al-Daad start screen on a phone.",
+        "caption": "Start screen, mobile.",
+        "phone": true
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/Bustan-Al-Daad/",
+    "repo": "https://github.com/Omar-Osama-Ali/Bustan-Al-Daad",
+    "palette": [
+      "#23392F",
+      "#C9B896",
+      "#F5F3EB"
+    ],
+    "paletteNote": "Deep green, sandstone and cream, from the project's own stylesheet.",
+    "related": [
+      "bio-community",
+      "flagverse"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Concept and visual refinement"
+      ],
+      "seen": [
+        "README calling it a first playable version",
+        "ES module structure",
+        "Three.js loaded from a CDN",
+        "Four activity locations",
+        "localStorage progress",
+        "Arabic right-to-left shell"
+      ],
+      "unconfirmed": [
+        "Current live behavior of the 3D scene (it could not be loaded for this site)",
+        "Any 3D libraries beyond Three.js",
+        "It is not described as a completed educational platform"
+      ]
+    },
+    "headline": "Interactive Arabic Learning Experience",
+    "cardDesc": "An experimental 3D garden in Arabic where players walk, answer language questions and watch a tree grow. First playable version.",
+    "cardImage": 0
   },
   {
     "slug": "flagverse",
@@ -237,7 +251,6 @@
       "#F2EFE9"
     ],
     "paletteNote": "Near-black and gold, from the game's own stylesheet.",
-    "variant": "dark",
     "related": [
       "local-chess",
       "bustan-al-daad"
@@ -257,95 +270,10 @@
         "Features beyond flags are described in the repository README but were not played through for this site",
         "Multiplayer or leaderboard features are not claimed"
       ]
-    }
-  },
-  {
-    "slug": "bustan-al-daad",
-    "name": "Bustan Al-Daad",
-    "arabicName": "بستان الضاد",
-    "category": "Interactive experience",
-    "status": "In development",
-    "statusNote": "The repository describes a first playable version and was last updated December 2026.",
-    "intro": "An experimental, Arabic-language 3D garden where players explore a small world and answer questions about Arabic language concepts.",
-    "short": "An experimental Arabic right-to-left 3D garden game for exploring language concepts.",
-    "role": [
-      "Concept development",
-      "3D environment integration",
-      "Arabic interface and typography",
-      "Front-end development",
-      "Visual and performance refinement"
-    ],
-    "purpose": "To explore how a language-learning activity can feel like walking through a garden: answering questions helps a tree grow, so progress becomes something you can see.",
-    "overview": "Bustan Al-Daad is a first playable version, not a finished learning platform. A start screen introduces the idea in Arabic, then a low-poly 3D garden lets the player walk between four activity locations and answer starter questions. The interface is right-to-left throughout and set in Arabic typefaces.",
-    "features": [
-      "Interactive 3D garden with camera control and walking movement",
-      "Four activity locations with a starter bank of multiple-choice questions",
-      "Educational interface overlays and dialogs",
-      "Tree growth tied to correct answers",
-      "Arabic typography and full right-to-left layout",
-      "Keyboard controls on desktop and an on-screen direction pad on phones"
-    ],
-    "tech": [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES modules)",
-      "Three.js (WebGL)",
-      "GitHub Pages"
-    ],
-    "details": [
-      "The 3D world is built from procedural low-poly geometry. Custom models, textures and audio are not part of this version.",
-      "Progress is saved only in the browser. The project has no registration, analytics or external API.",
-      "The README lists its own limitations, including a small question bank that still needs subject-matter review before it is expanded."
-    ],
-    "images": [
-      {
-        "file": "bustan-al-daad/desktop.webp",
-        "w": 1400,
-        "h": 875,
-        "alt": "Bustan Al-Daad start screen on desktop: a large Arabic title in dark green on a cream panel, an Arabic tagline, a start button, and a stylized tree under arches on a green gradient.",
-        "caption": "Start screen, desktop. The 3D scene itself could not load in this capture."
-      },
-      {
-        "file": "bustan-al-daad/mobile.webp",
-        "w": 540,
-        "h": 1168,
-        "alt": "Bustan Al-Daad start screen on a phone.",
-        "caption": "Start screen, mobile.",
-        "phone": true
-      }
-    ],
-    "live": "https://omar-osama-ali.github.io/Bustan-Al-Daad/",
-    "repo": "https://github.com/Omar-Osama-Ali/Bustan-Al-Daad",
-    "palette": [
-      "#23392F",
-      "#C9B896",
-      "#F5F3EB"
-    ],
-    "paletteNote": "Deep green, sandstone and cream, from the project's own stylesheet.",
-    "variant": "rtl",
-    "related": [
-      "bio-community",
-      "flagverse"
-    ],
-    "verification": {
-      "reported": [
-        "Role and contribution list",
-        "Concept and visual refinement"
-      ],
-      "seen": [
-        "README calling it a first playable version",
-        "ES module structure",
-        "Three.js loaded from a CDN",
-        "Four activity locations",
-        "localStorage progress",
-        "Arabic right-to-left shell"
-      ],
-      "unconfirmed": [
-        "Current live behavior of the 3D scene (it could not be loaded for this site)",
-        "Any 3D libraries beyond Three.js",
-        "It is not described as a completed educational platform"
-      ]
-    }
+    },
+    "headline": "Browser-Based Flag Guessing Game",
+    "cardDesc": "A mobile-first geography game where players identify country flags, with scoring, streaks and saved progress.",
+    "cardImage": 2
   },
   {
     "slug": "local-chess",
@@ -367,7 +295,7 @@
     "features": [
       "Chessboard interface with turn switching",
       "Move validation and move highlighting",
-      "Check, checkmate and draw detection",
+      "Check and checkmate detection (checkmate confirmed in a test game), plus draw handling",
       "The code also contains logic for castling, en passant, promotion, stalemate, insufficient material and repetition",
       "Six board themes and five piece sets",
       "Optional time controls and optional player names",
@@ -408,7 +336,6 @@
       "#E8DFC9"
     ],
     "paletteNote": "Near-black, gold and tan board squares, from the game's own code.",
-    "variant": "plain",
     "related": [
       "flagverse",
       "bustan-al-daad"
@@ -422,13 +349,17 @@
       "seen": [
         "Single index.html file",
         "Code for castling, en passant, promotion, stalemate, insufficient material and repetition",
-        "Board theme, piece set and time control setup screen"
+        "Board theme, piece set and time control setup screen",
+        "Played through in a browser on 2026-12-11: a fool's mate sequence ended with check and then a checkmate result screen"
       ],
       "unconfirmed": [
-        "Full correctness of every chess rule has not been tested for this site",
+        "Draw rules, castling, en passant and promotion exist in the code but were not play-tested",
         "No computer opponent, online play or advanced features are claimed"
       ]
-    }
+    },
+    "headline": "Local Two-Player Chess Game",
+    "cardDesc": "A chess board for two people on one device, with board themes, piece sets and optional clocks. No account needed.",
+    "cardImage": 0
   },
   {
     "slug": "ahmed-myriam",
@@ -491,7 +422,6 @@
       "#C9B896"
     ],
     "paletteNote": "Dark ink, gold and sandstone, from the project's own stylesheet.",
-    "variant": "sand",
     "related": [
       "elsayed-ellakka",
       "bio-community"
@@ -510,6 +440,89 @@
         "Whether this is personal, family or client work",
         "Event and guest details are deliberately not reproduced on this site"
       ]
-    }
+    },
+    "headline": "Personalized Event Website",
+    "cardDesc": "A single-page wedding invitation designed for phones, with event details, a countdown and a guest answer form.",
+    "cardImage": 0
+  },
+  {
+    "slug": "elsayed-ellakka",
+    "name": "ElSayed Ellakka",
+    "category": "Professional website",
+    "status": "Live",
+    "statusNote": "Reported as completed. Repository last updated November 2026.",
+    "intro": "A professional website that gives an individual a clear digital presence: a structured biography, areas of work and direct ways to make contact, available in six languages.",
+    "short": "A multilingual professional website with a structured biography, services and contact routes.",
+    "role": [
+      "Website planning",
+      "UI/UX layout and visual hierarchy",
+      "Responsive implementation",
+      "Front-end development",
+      "Deployment"
+    ],
+    "purpose": "To establish a credible digital presence for one person: present who he is and what he offers in a calm, formal layout, and give visitors a direct way to reach him.",
+    "overview": "The site presents a professional profile, services and engagement areas in an executive style, with a restrained navy and gold identity that belongs to the project, not to this portfolio. The page structure is built around a short opening, a biography, service areas and a contact route, so a first-time visitor can understand the profile quickly.",
+    "features": [
+      "Structured biography and service areas",
+      "Formal visual presentation with clear hierarchy",
+      "Contact and inquiry routes, including a WhatsApp action",
+      "Language selector with six languages: English, Arabic, Chinese, Korean, French and Urdu",
+      "Responsive layouts for phone, tablet and desktop"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages",
+      "Python (static page generator)"
+    ],
+    "details": [
+      "Pages are pre-rendered by a small Python script with one dictionary per language, so the content is present in the HTML instead of being injected by JavaScript.",
+      "Each language has its own folder and page, and the repository includes a sitemap, robots file, llms.txt file and a custom 404 page.",
+      "Typography pairs a high-contrast serif for headings with a clean sans-serif for text, which suits the formal tone of the profile."
+    ],
+    "images": [
+      {
+        "file": "elsayed-ellakka/desktop.webp",
+        "w": 830,
+        "h": 900,
+        "alt": "Left side of the ElSayed Ellakka home screen: navigation bar with a language selector, the name in large navy capitals, a title line and two contact buttons.",
+        "caption": "Home screen, desktop. The portrait on the right of the page is cropped out of this view."
+      }
+    ],
+    "live": "https://omar-osama-ali.github.io/ElSayed-Ellakka/",
+    "repo": "https://github.com/Omar-Osama-Ali/ElSayed-Ellakka",
+    "palette": [
+      "#142536",
+      "#B69A62",
+      "#F5F4F0"
+    ],
+    "paletteNote": "Navy, gold and warm off-white, from the project's own stylesheet.",
+    "related": [
+      "ahmed-myriam",
+      "bio-community"
+    ],
+    "verification": {
+      "reported": [
+        "Role and contribution list",
+        "Completed status",
+        "Description as a professional website"
+      ],
+      "seen": [
+        "Six language folders (en, ar, zh, ko, fr, ur)",
+        "Python build script with per-language dictionaries",
+        "sitemap, robots, llms.txt and 404 files",
+        "Language selector and WhatsApp button on the home screen"
+      ],
+      "unconfirmed": [
+        "Relationship with the person the site represents (client, personal or other)",
+        "Whether the project was paid",
+        "Which parts were written by hand",
+        "Any measurable outcome"
+      ]
+    },
+    "headline": "Professional Personal Website",
+    "cardDesc": "A multilingual website that presents one person's biography, services and contact routes in a formal layout.",
+    "cardImage": 0
   }
 ]

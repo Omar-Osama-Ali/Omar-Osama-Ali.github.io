@@ -1,4 +1,4 @@
-# FLAGVERSE
+# Browser-Based Flag Guessing Game: FLAGVERSE
 
 - Category: Browser game
 - Status: Live. Reported as live and playable. Repository last updated September 2026.
@@ -49,7 +49,7 @@ Reported by Omar:
 - Role and contribution list
 - Live and playable status
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-11):
+Seen in the code or on screen (repository cloned and inspected 2026-12-13):
 - Modules for game, scoring, questions, map, storage and UI
 - A 195-entry country database
 - D3 and TopoJSON map code

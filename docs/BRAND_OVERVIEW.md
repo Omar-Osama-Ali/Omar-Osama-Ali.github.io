@@ -1,6 +1,19 @@
 # Brand overview
 Direction: Modern Digital Minimalism. Essence: "Thoughtful digital work, built with clarity."
-Wordmark: "Omar Osama" set in Manrope ExtraBold with tight tracking. No symbol, no initial, no O-based mark. Light version is petrol on ivory (header); dark version is ivory on charcoal (footer).
-Favicon: a neutral petrol tile with three horizontal bars (two ivory, one teal), suggesting lines of text. It is a utility icon, not a logo, and contains no initial. Replace it if a preferred icon is chosen.
-Voice: clear, direct, knowledgeable, practical, confident without exaggeration. No em dashes.
-Colors: see DESIGN_SYSTEM.md. Fonts are self-hosted (OFL licensed, via the Fontsource npm packages). Lora was not loaded because it is optional and was not needed.
+
+## Official logo system
+Supplied by Omar as Omar_Osama_Logo_Variations (13 PNG files and a PDF reference). The logo is a two-tone angular mark, a thin vertical divider and the name "Omar Osama". It was integrated as supplied, with no redrawing or recoloring. Originals are kept in `_src/brand-originals/` (not published, because Jekyll on GitHub Pages ignores folders that start with an underscore).
+
+| Use | Variation | Deployed file |
+|---|---|---|
+| Header (light ivory background) | Primary logo (horizontal, two-tone) | assets/brand/logo/omar-osama-primary-light.png |
+| Footer (charcoal background) | Dark Background logo (cream on dark) | assets/brand/logo/omar-osama-dark-background.png |
+| Browser tab icon | Favicon (white mark on dark tile) | favicon.ico, assets/brand/favicon/favicon-16, 32, 48.png |
+| iOS home screen | Favicon tile, filled to a full square | apple-touch-icon.png |
+| Social sharing image | Primary logo on Warm Ivory | assets/img/og/default.jpg |
+Not deployed because no page needs them: Secondary (stacked), Brand Icon, Wordmark, Combination Mark, Monochrome, Reversed, Compact tile, Social tile, Watermark. They remain in `_src/brand-originals/` for other uses.
+
+Processing applied to the deployed logos: the flat background was removed to make transparent PNGs, the empty margin was trimmed and the file was scaled down. Shapes, colors and proportions were not changed. Width and height attributes match the file so the header never shifts.
+Usage rules: never stretch, rotate, recolor, outline or add shadows; light logo only on light backgrounds, dark-background logo only on dark ones; header height 26px (21px on phones), footer 24px; the homepage hero keeps the typed name as the main focus.
+
+Voice: clear, direct, knowledgeable, practical. No em dashes. Fonts are self-hosted. Colors: see DESIGN_SYSTEM.md.

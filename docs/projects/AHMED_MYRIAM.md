@@ -1,4 +1,4 @@
-# Ahmed & Myriam
+# Personalized Event Website: Ahmed & Myriam
 
 - Category: Event website
 - Status: Live. Reported as a live event showcase. Repository last updated October 2026.
@@ -47,7 +47,7 @@ Reported by Omar:
 - Role and contribution list
 - Live event showcase status
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-11):
+Seen in the code or on screen (repository cloned and inspected 2026-12-13):
 - Countdown, schedule, venue link, add-to-calendar and WhatsApp answer form in the README and code
 - Bundled fonts with licences
 - No backend

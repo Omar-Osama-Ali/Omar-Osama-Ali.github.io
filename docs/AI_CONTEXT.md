@@ -23,7 +23,7 @@ No proficiency ratings exist. Seen in project code: HTML5, CSS3, JavaScript, Thr
 Seven principles: clarity before execution; function and appearance together; attention to detail; consistency across the project; practical creativity; end-to-end thinking; accuracy and honesty.
 
 ## Design preferences
-Modern Digital Minimalism. Colors Deep Petrol #294653, Muted Teal #668A87, Warm Ivory #F5F3ED, Soft Slate #78858A, Charcoal #30383B, Pale Sage #DCE5DF. Manrope, DM Sans, IBM Plex Mono. No purple, black-and-gold identity, neon, gradient text, glassmorphism, fake statistics, or O-based logo.
+Modern Digital Minimalism. Colors Deep Petrol #294653, Muted Teal #668A87, Warm Ivory #F5F3ED, Soft Slate #78858A, Charcoal #30383B, Pale Sage #DCE5DF. Manrope, DM Sans, IBM Plex Mono. No purple, black-and-gold identity, neon, gradient text, glassmorphism or fake statistics. Official logo: a two-tone angular mark with a vertical divider and the name "Omar Osama", used as supplied.
 
 ## Writing preferences
 Clear, direct, practical, no exaggeration. Never use the em dash character. No stock AI phrases.
@@ -38,4 +38,4 @@ None published. Omar has reported a Google generative AI certificate (June 2026)
 Formal job title, biography beyond the above, family, long-term goals, which projects were client or paid, exact role per project beyond the reported lists, awards, testimonials, availability for work.
 
 ## Never assume
-Do not call any project client or commercial work. Do not call Bustan Al-Daad finished. Do not add skill levels, years of experience, statistics, awards or contact details not listed on the contact page.
+Do not call any project client or commercial work. Do not call Bustan Al-Daad finished. Do not add skill levels, years of experience, statistics, awards or contact details not listed on the contact page. Published contact routes: phone and WhatsApp +20 12 00140223, emails omar.osama2011@yahoo.com and omar.osama.ali2011@gmail.com (separate links), LinkedIn https://www.linkedin.com/in/omar-osama-476351339, GitHub https://github.com/Omar-Osama-Ali.
