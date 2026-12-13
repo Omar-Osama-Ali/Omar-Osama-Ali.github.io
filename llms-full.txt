@@ -1,6 +1,6 @@
 # Omar Osama | full AI-readable description
 
-Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-12.
+Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-13.
 
 ## 1. Identity overview
 Public name: Omar Osama. Base: Cairo, Egypt. Languages: Arabic and English. Omar Osama is a student and independent digital creator based in Cairo, Egypt, interested in web development, visual communication, digital experiences and generative AI.
