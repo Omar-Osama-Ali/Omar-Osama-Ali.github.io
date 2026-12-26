@@ -47,7 +47,7 @@ Reported by Omar:
 - Role and contribution list
 - Live event showcase status
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-13):
+Seen in the code or on screen (repository cloned and inspected 2026-12-26):
 - Countdown, schedule, venue link, add-to-calendar and WhatsApp answer form in the README and code
 - Bundled fonts with licences
 - No backend

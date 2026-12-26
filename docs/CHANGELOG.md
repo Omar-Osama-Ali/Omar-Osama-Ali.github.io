@@ -1,4 +1,14 @@
 # Changelog
+## 2026-12-26 audit and optimization
+- Removed the public site archive omar-osama-site.zip (still present in git history).
+- Links page brought into line with the site: canonical, share tags, icons, official logo, structured data, readable contrast and text size. Added it to the sitemap (17 URLs) and llms.txt.
+- Fixed the Portfolio index on phones, where project titles broke into single letters.
+- Sharper titles for Home, About, What I Do, Approach and Contact. About page gained a short question and answer section.
+- Structured data: ProfilePage on About, SoftwareSourceCode for each project.
+- Smaller responsive WebP images and a WebP logo.
+- Fixed build.py and check.py skipping every page when the folder name contained ".git".
+- .nojekyll, missing from the earlier upload, is now in the repository.
+
 ## 2026-12-11
 - Initial build from scratch: 12 pages, custom 404, design system, six case studies, generated AI-readable files and documentation.
 

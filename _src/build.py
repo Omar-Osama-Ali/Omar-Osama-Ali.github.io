@@ -41,8 +41,17 @@ def channels():
 CH = channels()
 
 # ---------- shared pieces ----------
+def srcset(file, w, sizes):
+    small = re.sub(r"\.webp$", "", file)
+    for sw in (480, 700):
+        rel = f"{small}-{sw}.webp"
+        if os.path.exists(os.path.join(ROOT, "assets/img/projects", rel)):
+            return f' srcset="/assets/img/projects/{rel} {sw}w, /assets/img/projects/{file} {w}w" sizes="{sizes}"'
+    return ""
+
 def img(i, lazy=True, cls=""):
-    return (f'<img src="/assets/img/projects/{e(i["file"])}" width="{i["w"]}" height="{i["h"]}" alt="{e(i["alt"])}" '
+    ss = "" if i.get("phone") else srcset(i["file"], i["w"], "(min-width: 64rem) 46rem, 92vw")
+    return (f'<img src="/assets/img/projects/{e(i["file"])}"{ss} width="{i["w"]}" height="{i["h"]}" alt="{e(i["alt"])}" '
             f'{"loading=\"lazy\" " if lazy else ""}decoding="async">')
 
 def shot(i, lazy=True):
@@ -58,7 +67,7 @@ def header(path):
         cta = ' class="nav-cta"' if n["label"] == "Contact" else ""
         items.append(f'<li><a href="{n["path"]}"{cta}{" aria-current=\"page\"" if cur else ""}>{e(n["label"])}</a></li>')
     return f'''<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/brand/logo/omar-osama-primary-light.png" width="202" height="26" alt="Omar Osama"></a>
+<a class="brand" href="/"><img src="/assets/brand/logo/omar-osama-primary-light.webp" width="202" height="26" alt="Omar Osama"></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="site-nav" id="site-nav" aria-label="Primary"><ul>{"".join(items)}</ul></nav>
 </div></header>'''
@@ -69,7 +78,7 @@ def footer():
     ext += '<li><a href="/llms.txt">AI-readable summary</a></li>'
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand brand-foot" href="/"><img src="/assets/brand/logo/omar-osama-dark-background.png" width="192" height="24" alt="Omar Osama" loading="lazy"></a><p>{e(site["tagline"])}</p></div>
+<div><a class="brand brand-foot" href="/"><img src="/assets/brand/logo/omar-osama-dark-background.webp" width="192" height="24" alt="Omar Osama" loading="lazy"></a><p>{e(site["tagline"])}</p></div>
 <nav aria-label="Footer"><h2>Pages</h2><ul>{nav}</ul></nav>
 <div><h2>Elsewhere</h2><ul>{ext}</ul></div>
 </div>
@@ -82,7 +91,8 @@ def jsonld(items):
 PERSON = {"@type": "Person", "@id": BASE + "/#person", "name": NAME, "url": BASE + "/", "description": site["standardDescription"],
           "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"},
           "knowsLanguage": ["ar", "en"], "sameAs": [c["href"] for c in CH if c["id"] in ("github", "linkedin")],
-          "knowsAbout": ["Web development", "Visual communication", "Brand identity", "Generative AI", "Interactive web experiences"]}
+          "knowsAbout": ["Web development", "Visual communication", "Brand identity", "Generative AI", "Interactive web experiences"],
+          "mainEntityOfPage": {"@id": BASE + "/about/#webpage"}}
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "name": NAME, "url": BASE + "/", "inLanguage": "en", "publisher": {"@id": BASE + "/#person"}}
 
 def crumbs_ld(trail):
@@ -93,8 +103,9 @@ pages = []  # (path, priority)
 def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noindex=False):
     og = og or "/assets/img/og/default.jpg"
     url = BASE + path
-    full_title = title if title == NAME else f"{title} | {NAME}"
+    full_title = f"{NAME} | Websites, Visual Identity and Interactive Projects" if title == NAME else f"{title} | {NAME}"
     assert len(desc) <= 175, (path, len(desc))
+    VERIFY = "".join(f'\n<meta name="{n}" content="{e(v)}">' for n, v in (("google-site-verification", site.get("googleSiteVerification")), ("msvalidate.01", site.get("bingSiteVerification"))) if v)
     doc = f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -103,7 +114,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F5F3ED">
+<meta name="theme-color" content="#F5F3ED">{VERIFY}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{e(full_title)}">
@@ -119,7 +130,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 <link rel="icon" href="/assets/brand/favicon/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/brand/favicon/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/brand/logo/omar-osama-primary-light.png" as="image">
+<link rel="preload" href="/assets/brand/logo/omar-osama-primary-light.webp" as="image">
 <link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={V_CSS}">
@@ -140,7 +151,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
     depth = 0 if path.endswith(".html") or path == "/" else len(path.strip("/").split("/"))
     pre = "../" * depth if depth else "./"
     doc = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{pre}', doc)
-    doc = doc.replace('href="./"', 'href="./"')
+    doc = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + re.sub(r'(^|, )/', lambda k: k.group(1) + pre, m.group(1)) + '"', doc)
     rel = path.strip("/") if path.endswith(".html") else path.strip("/") + "/index.html" if path != "/" else "index.html"
     write(rel, doc)
     if noindex:
@@ -229,11 +240,22 @@ def home():
 
 # ---------- about ----------
 def about():
+    names = [f'<a href="/portfolio/{p["slug"]}/">{e(p["name"])}</a> ({e(p["headline"].lower())})' for p in projects]
+    project_sentence = ", ".join(names[:-1]) + " and " + names[-1]
     body = head_block("About", "A student and independent digital creator who learns by building real projects and publishing them.", [("Home", "/"), ("About", "/about/")]) + f'''
 <section class="section"><div class="wrap prose">
 <div class="split"><p class="mono">Introduction</p><div>
 <p class="lead">I am Omar Osama, a student and independent digital creator based in Cairo, Egypt. I work in Arabic and English.</p>
 <p>I build websites, interactive projects and visual material, and I am interested in how generative AI can fit into a creative workflow. I like to take a project from the first idea to a published result, because that is where most of the learning happens.</p>
+</div></div></div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap prose"><div class="split"><p class="mono">In short</p><div>
+<h2>Who is Omar Osama?</h2>
+<p>Omar Osama is a student and independent digital creator based in Cairo, Egypt. He works in Arabic and English. He builds websites and interactive digital experiences, designs visual identities and interfaces, and explores how generative AI can support creative work.</p>
+<h2>What has Omar Osama built?</h2>
+<p>This portfolio holds six projects by Omar Osama: {project_sentence}. Each has a case study that describes its purpose, features and technologies, with links to the live project and its source code on GitHub.</p>
+<h2>How can you contact him?</h2>
+<p>The <a class="link" href="/contact/">contact page</a> lists every public route, including WhatsApp, email, LinkedIn and GitHub.</p>
 </div></div></div></section>
 
 <section class="section alt"><div class="wrap prose"><div class="split"><p class="mono">Technology and creativity</p><div>
@@ -258,8 +280,8 @@ def about():
 <p><a class="link arrow" href="/approach/">Read my seven working principles</a></p>
 <p class="note">This site shows projects and interests. It does not claim employment history, awards or formal qualifications.</p>
 </div></div></div></section>'''
-    ld = [PERSON, WEBSITE, {"@type": "AboutPage", "@id": BASE + "/about/#webpage", "url": BASE + "/about/", "name": "About Omar Osama", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}}, crumbs_ld([("Home", "/"), ("About", "/about/")])]
-    page("/about/", "About", "About Omar Osama: a student and independent digital creator in Cairo working across web development, visual communication and generative AI.", body, ld)
+    ld = [PERSON, WEBSITE, {"@type": ["AboutPage", "ProfilePage"], "@id": BASE + "/about/#webpage", "url": BASE + "/about/", "name": "About Omar Osama", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "about": {"@id": BASE + "/#person"}}, crumbs_ld([("Home", "/"), ("About", "/about/")])]
+    page("/about/", "About: Student and Digital Creator in Cairo", "About Omar Osama: a student and independent digital creator in Cairo working across web development, visual communication and generative AI.", body, ld)
 
 # ---------- what i do ----------
 DISC = [
@@ -297,7 +319,7 @@ def what():
 <div class="wrap">{secs}</div>
 <section class="section dark on-dark"><div class="wrap"><h2 style="max-width:20ch;margin-bottom:var(--s5)">See the work behind these areas.</h2><div class="hero-actions"><a class="btn btn-primary" href="/portfolio/">View portfolio</a><a class="btn btn-ghost" href="/contact/">Contact</a></div></div></section>'''
     ld = [PERSON, WEBSITE, {"@type": "WebPage", "@id": BASE + "/what-i-do/#webpage", "url": BASE + "/what-i-do/", "name": "What I Do", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}}, crumbs_ld([("Home", "/"), ("What I Do", "/what-i-do/")])]
-    page("/what-i-do/", "What I Do", "The areas Omar Osama practices and explores: web development, visual communication, AI-assisted creative work, interactive projects and project planning.", body, ld)
+    page("/what-i-do/", "Web Development, Visual Design and Interactive Work", "The areas Omar Osama practices and explores: web development, visual communication, AI-assisted creative work, interactive projects and project planning.", body, ld)
 
 # ---------- approach ----------
 def approach():
@@ -307,13 +329,13 @@ def approach():
 <p class="seen"><b>Where it shows</b>{e(a["seen"])}</p></section>'''
     body = head_block("Approach", "Seven working principles, each tied to something visible in a project.", [("Home", "/"), ("Approach", "/approach/")]) + f'<div class="wrap">{ps}</div><section class="section alt"><div class="wrap"><p class="note" style="margin:0">These are working preferences, not formal methods or certifications. Where a principle points to a project, the detail is in that project\'s case study.</p></div></section>'
     ld = [PERSON, WEBSITE, {"@type": "WebPage", "@id": BASE + "/approach/#webpage", "url": BASE + "/approach/", "name": "Approach", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}}, crumbs_ld([("Home", "/"), ("Approach", "/approach/")])]
-    page("/approach/", "Approach", "The seven principles behind Omar Osama's project work, from clarity before execution to accuracy and honesty.", body, ld)
+    page("/approach/", "Approach: Seven Working Principles", "The seven principles behind Omar Osama's project work, from clarity before execution to accuracy and honesty.", body, ld)
 
 # ---------- portfolio ----------
 def card(p, n):
     ar = f' <span class="arabic" lang="ar" dir="rtl">{e(p["arabicName"])}</span>' if p.get("arabicName") else ""
     return f'''<article class="pcard" id="{p["slug"]}">
-<a class="pcard-img" href="/portfolio/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="/assets/img/projects/{p["slug"]}/card.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+<a class="pcard-img" href="/portfolio/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="/assets/img/projects/{p["slug"]}/card.webp"{srcset(p["slug"] + "/card.webp", 800, "(min-width: 48rem) 36rem, 92vw")} width="800" height="500" alt="" loading="lazy" decoding="async"></a>
 <div class="pcard-body"><p class="mono">{n:02d} / {e(p["category"])} / {e(p["status"])}</p>
 <h2><a href="/portfolio/{p["slug"]}/">{e(p["headline"])}</a></h2>
 <p class="pname mono">Project name: {e(p["name"])}{ar}</p>
@@ -370,8 +392,10 @@ def case(p, n):
     desc = f'{p["headline"]} by Omar Osama. {p["short"]}'
     if len(desc) > 170: desc = f'{p["headline"]}: {p["short"]}'
     work = {"@type": "CreativeWork", "@id": f"{BASE}/portfolio/{s}/#work", "name": p["headline"], "alternateName": p["name"], "description": p["intro"], "url": f"{BASE}/portfolio/{s}/",
-            "creator": {"@id": BASE + "/#person"}, "genre": p["category"], "keywords": ", ".join(p["tech"]), "sameAs": [p["live"], p["repo"]], "inLanguage": "ar" if p.get("arabicName") else "en"}
-    ld = [PERSON, WEBSITE, {"@type": "WebPage", "@id": f"{BASE}/portfolio/{s}/#webpage", "url": f"{BASE}/portfolio/{s}/", "name": p["headline"], "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": f"{BASE}/portfolio/{s}/#work"}}, work,
+            "creator": {"@id": BASE + "/#person"}, "genre": p["category"], "keywords": ", ".join(p["tech"]), "image": f"{BASE}/assets/img/projects/{p['images'][0]['file']}", "inLanguage": "ar" if p.get("arabicName") else "en"}
+    langs = [n for n in ("HTML", "CSS", "JavaScript", "Python") if any(t.startswith(n) for t in p["tech"])]
+    code = {"@type": "SoftwareSourceCode", "@id": f"{BASE}/portfolio/{s}/#code", "name": f"{p['name']} source code", "codeRepository": p["repo"], "programmingLanguage": langs, "author": {"@id": BASE + "/#person"}, "targetProduct": {"@type": "WebApplication", "name": p["name"], "url": p["live"], "applicationCategory": p["category"], "operatingSystem": "Web browser"}}
+    ld = [code, PERSON, WEBSITE, {"@type": "WebPage", "@id": f"{BASE}/portfolio/{s}/#webpage", "url": f"{BASE}/portfolio/{s}/", "name": p["headline"], "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": f"{BASE}/portfolio/{s}/#work"}}, work,
           crumbs_ld([("Home", "/"), ("Portfolio", "/portfolio/"), (p["headline"], f"/portfolio/{s}/")])]
     ogfile = f"/assets/img/og/{s}.jpg"
     og = ogfile if os.path.exists(os.path.join(ROOT, ogfile.lstrip("/"))) else None
@@ -386,7 +410,7 @@ def contact_page():
 <p class="note">Questions about a project, feedback and ideas are welcome. Please mention which project or page you mean. This site has no contact form, analytics or cookies, so nothing you do here is recorded.</p>
 <p><a class="link arrow" href="/portfolio/">Projects I have built</a></p></div></section>'''
     ld = [PERSON, WEBSITE, {"@type": "ContactPage", "@id": BASE + "/contact/#webpage", "url": BASE + "/contact/", "name": "Contact", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}}, crumbs_ld([("Home", "/"), ("Contact", "/contact/")])]
-    page("/contact/", "Contact", "Contact Omar Osama by phone, WhatsApp, email, LinkedIn or GitHub. All public contact routes are listed on this page.", body, ld)
+    page("/contact/", "Contact: WhatsApp, Email, LinkedIn and GitHub", "Contact Omar Osama by phone, WhatsApp, email, LinkedIn or GitHub. All public contact routes are listed on this page.", body, ld)
 
 # ---------- 404 ----------
 def notfound():
@@ -428,6 +452,10 @@ def legal_pages():
 
 # ---------- machine-readable files ----------
 def sitemap():
+    if "/links/" not in pages:
+        h = hashlib.sha1(open(os.path.join(ROOT, "links/index.html"), "rb").read()).hexdigest()
+        if LASTMOD.get("/links/", {}).get("hash") != h: LASTMOD["/links/"] = {"hash": h, "date": TODAY}
+        pages.append("/links/")
     pri = {"/": "1.0", "/portfolio/": "0.9"}
     u = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{LASTMOD[p]["date"]}</lastmod><priority>{pri.get(p, '0.8' if p.count('/') == 2 and p != '/' else '0.7')}</priority></url>\n" for p in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{u}</urlset>\n')
@@ -443,12 +471,13 @@ def llms():
 Omar Osama is a personal website and portfolio. The public name is "Omar Osama". The text "Omar-Osama-Ali" appears only inside account and repository URLs. The site is not an agency, studio or company. It is a static site hosted on GitHub Pages. Language: English (Omar also works in Arabic).
 
 ## Site sections
-- [Home]({BASE}/): introduction, areas of work, selected projects, approach, tools
+- [Home]({BASE}/): introduction, areas of work, approach, tools and contact
 - [About]({BASE}/about/): background and interests
 - [What I Do]({BASE}/what-i-do/): five areas, with the level of evidence for each
 - [Approach]({BASE}/approach/): seven working principles
 - [Portfolio]({BASE}/portfolio/): "Projects I have built", six projects in a fixed order with equal weight
 - [Contact]({BASE}/contact/): public contact routes
+- [Links]({BASE}/links/): short link page
 - Policies: [Privacy]({BASE}/privacy.html), [Terms]({BASE}/terms.html), [Cookies]({BASE}/cookies.html), [Refunds]({BASE}/refund.html)
 
 ## Projects (six, in site order; each is known by a descriptive heading and a secondary project name)
@@ -565,7 +594,7 @@ contact_page(); notfound(); legal_pages(); sitemap(); json.dump(LASTMOD, open(_L
 # lint: no em dash anywhere in generated output
 bad = []
 for dp, dn, fn in os.walk(ROOT):
-    if "node_modules" in dp or ".git" in dp: continue
+    if set(os.path.relpath(dp, ROOT).split(os.sep)) & {"node_modules", ".git"}: continue
     for f in fn:
         if f.endswith((".html", ".md", ".txt", ".xml", ".json", ".css", ".js", ".py")):
             if "—" in open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read() and f != "build.py": bad.append(os.path.join(dp, f))

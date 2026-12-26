@@ -10,6 +10,7 @@ Static multi-page site on GitHub Pages. Clean directory routes: each route is a 
 | /portfolio/ | "Projects I have built": an index and six identical cards in fixed order |
 | /portfolio/{bio-community, bustan-al-daad, flagverse, local-chess, ahmed-myriam, elsayed-ellakka}/ | Case studies, same order as the portfolio |
 | /contact/ | Phone, WhatsApp, email, LinkedIn and GitHub as large tappable rows |
+| /links/ | Short link page for profiles and QR codes, hand written |
 | /404.html, /401.html | Custom error pages in the shared layout (noindex) |
 | /privacy.html, /terms.html, /cookies.html, /refund.html | Policy pages, same URLs as before, rewritten to match this site (no analytics, no cookies, self-hosted fonts) |
 | /now/ | Not built: there is no supplied information about current learning to support it |

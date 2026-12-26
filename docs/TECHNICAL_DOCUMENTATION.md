@@ -19,5 +19,6 @@ The header logo is preloaded and not lazy-loaded; the footer logo is lazy-loaded
 
 ## Privacy
 No analytics, cookies, forms, third-party requests or API keys. Fonts are self-hosted.
-## Testing performed
-Playwright at 375px and 1440px: no console errors, no failed requests, no horizontal overflow, all images load; axe-core with zero violations on 13 pages; internal links resolved; mobile menu and Escape; reduced motion. External project links could not be requested from the build environment. Lighthouse was not run, so no scores are claimed.
+`.nojekyll` must stay in the repository root so GitHub Pages serves the files as they are. Keep it when uploading through the web interface.
+## Testing performed (2026-12-26, local copy)
+`python3 _src/check.py` passes. axe-core at 360px and 1366px: no violations. No horizontal overflow at 320, 360, 768 and 1366px. Internal links resolve. Lighthouse on 13 pages: accessibility, best practices and SEO 100; performance 99 minimum on mobile and 100 on desktop. These are lab results on a local server, not field data.

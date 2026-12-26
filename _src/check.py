@@ -8,7 +8,7 @@ errs = []
 def bad(m): errs.append(m)
 pages = []
 for d, _, fs in os.walk(ROOT):
-    if any(x in d for x in ("_src", "node_modules", ".git", "docs", "/assets")): continue
+    if set(os.path.relpath(d, ROOT).split(os.sep)) & {"_src", "node_modules", ".git", "docs", "assets", "WEBSITE_OPTIMIZATION"}: continue
     for f in fs:
         if f.endswith(".html"): pages.append(os.path.join(d, f))
 def route(p):
@@ -29,7 +29,7 @@ for p in pages:
         if t and not os.path.exists(t): bad(f"{r}: missing {m.group(1)}")
     ids = re.findall(r'\sid="([^"]+)"', s)
     if len(ids) != len(set(ids)): bad(f"{r}: duplicate ids")
-    for need in ("<title>", 'name="description"', 'property="og:image"', 'name="twitter:card"', 'rel="icon"', 'rel="apple-touch-icon"', "omar-osama-primary-light.png"):
+    for need in ("<title>", 'name="description"', 'property="og:image"', 'name="twitter:card"', 'rel="icon"', 'rel="apple-touch-icon"', "omar-osama-primary-light.webp"):
         if need not in s: bad(f"{r}: missing {need}")
     if chr(0x2014) in s: bad(f"{r}: em dash")
     if s.count("<h1") != 1: bad(f"{r}: h1 count {s.count('<h1')}")

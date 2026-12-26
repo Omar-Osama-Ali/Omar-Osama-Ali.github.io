@@ -5,7 +5,7 @@
   --surface: #fffefa;
   --surface-hover: #f0eee6;
   --ink: #20251f;
-  --muted: #74786f;
+  --muted: #555a51;
   --line: #e7e4da;
   --accent: #315d4b;
   --accent-soft: #e7eee8;
@@ -70,13 +70,13 @@ button { font: inherit; }
   border: 1px solid var(--gold); border-radius: 50%;
 }
 .portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; border-radius: 50%; }
-.eyebrow { margin: 0 0 9px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .19em; }
+.eyebrow { margin: 0 0 9px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .19em; }
 h1 { margin: 0; font-size: clamp(34px, 8vw, 43px); line-height: 1.08; letter-spacing: -.055em; font-weight: 700; }
 .intro { margin: 12px 0 13px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-.location { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; letter-spacing: .025em; }
+.location { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .025em; }
 .location-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
 .links-section { margin-top: 25px; }
-.links-section h2 { margin: 0 0 11px 2px; color: var(--muted); font-size: 10px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.links-section h2 { margin: 0 0 11px 2px; color: var(--muted); font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .link-row {
   display: flex; align-items: center; gap: 14px; min-height: 70px;
   padding: 12px 16px; margin-top: 9px; background: var(--surface);
@@ -96,14 +96,14 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 43px); line-height: 1.08; letter-spa
 .link-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .link-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 .link-copy strong { font-size: 14px; font-weight: 650; letter-spacing: -.015em; }
-.link-copy small { color: var(--muted); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.link-copy small { color: var(--muted); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
 .featured .link-copy small { color: rgba(255,254,250,.76); }
 .arrow { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
 .payment-icon { font-size: 13px; font-weight: 750; letter-spacing: -.04em; }
 .footer { text-align: center; padding: 42px 0 8px; }
 .footer-rule { width: 42px; height: 1px; margin: 0 auto 19px; background: var(--gold); }
 .footer p { margin: 0 0 9px; color: var(--muted); font-family: Georgia, serif; font-size: 15px; font-style: italic; }
-.footer small { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+.footer small { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
 @media (min-width: 700px) {
   .page-shell { padding-top: 28px; }
   .profile { padding-top: 51px; padding-bottom: 39px; }
@@ -112,3 +112,6 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 43px); line-height: 1.08; letter-spa
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+.wordmark img { display: block; }
+.wordmark .logo-dark, :root[data-theme="dark"] .wordmark .logo-light { display: none; }
+:root[data-theme="dark"] .wordmark .logo-dark { display: block; }
