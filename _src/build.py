@@ -31,7 +31,7 @@ def _inline_css():
     t = t.replace("../fonts/", "/assets/fonts/")
     return "\n".join(l.strip() for l in t.splitlines() if l.strip())
 INLINE_CSS = _inline_css()
-BOOT_JS = 'document.documentElement.className="js"'
+BOOT_JS = '(function(d){var r=d.documentElement;r.className="js";try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("oo-intro"))r.className="js intro-pending"}catch(e){}})(document)'
 BOOT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(BOOT_JS.encode()).digest()).decode()
 CSP = ("default-src 'self'; script-src 'self' '" + BOOT_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'")
@@ -72,29 +72,43 @@ def shot(i, lazy=True):
 def swatches(p):
     return '<div class="swatches" role="img" aria-label="Project colors: ' + e(", ".join(p["palette"])) + '">' + "".join(f'<i style="background:{c}"></i>' for c in p["palette"]) + "</div>"
 
+def words(text, start=0, cls="rv"):
+    """Split text into word masks for staggered reveals. Plain text stays readable without CSS."""
+    out = []
+    for k, w in enumerate(text.split(" ")):
+        out.append(f'<span class="{cls}"><span style="--i:{start + k}">{e(w)}</span></span>')
+    return " ".join(out)
+
 def header(path):
     items = []
-    for n in site["nav"]:
+    for k, n in enumerate(site["nav"], 1):
         cur = path == n["path"] or (n["path"] != "/" and path.startswith(n["path"]))
         cta = ' class="nav-cta"' if n["label"] == "Contact" else ""
-        items.append(f'<li><a href="{n["path"]}"{cta}{" aria-current=\"page\"" if cur else ""}>{e(n["label"])}</a></li>')
+        items.append(f'<li style="--i:{k}"><a href="{n["path"]}"{cta}{" aria-current=\"page\"" if cur else ""}><span class="nn" aria-hidden="true">{k:02d}</span>{e(n["label"])}</a></li>')
+    mail = next((c for c in CH if c["id"] == "email"), None)
+    extra = ('<div class="nav-extra" style="--i:5"><p class="mono">Also on this site</p>'
+             '<a href="/what-i-do/">What I Do</a><a href="/approach/">Approach</a>'
+             + (f'<a class="nav-mail" href="{e(mail["href"])}">{e(mail["display"])}</a>' if mail else "") + "</div>")
     return f'''<header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/brand/logo/omar-osama-primary-light.webp" width="202" height="26" alt="Omar Osama"></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav class="site-nav" id="site-nav" aria-label="Primary"><ul>{"".join(items)}</ul></nav>
+<nav class="site-nav" id="site-nav" aria-label="Primary"><ul>{"".join(items)}</ul>{extra}</nav>
 </div></header>'''
 
 def footer():
-    nav = "".join(f'<li><a href="{n["path"]}">{e(n["label"])}</a></li>' for n in site["nav"] if n["label"] not in ("What I Do", "Approach"))
+    pages_ = [("Home", "/"), ("About", "/about/"), ("What I Do", "/what-i-do/"), ("Approach", "/approach/"), ("Work", "/portfolio/"), ("Contact", "/contact/")]
+    nav = "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in pages_)
     ext = "".join(f'<li><a href="{e(c["href"])}" rel="noopener noreferrer">{e(c["label"])}</a></li>' for c in CH if c["id"] in ("linkedin", "github"))
     ext += '<li><a href="/llms.txt">AI-readable summary</a></li>'
+    reach = "".join(f'<li><a href="{e(c["href"])}"{"" if c["href"].startswith(("tel:", "mailto:")) else " rel=\"noopener noreferrer\""}>{e(c["display"] if c["id"] in ("email", "email2") else c["label"])}</a></li>' for c in CH if c["id"] in ("email", "whatsapp", "phone"))
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand brand-foot" href="/"><img src="/assets/brand/logo/omar-osama-dark-background.webp" width="192" height="24" alt="Omar Osama" loading="lazy"></a><p>{e(site["tagline"])}</p></div>
 <nav aria-label="Footer"><h2>Pages</h2><ul>{nav}</ul></nav>
 <div><h2>Elsewhere</h2><ul>{ext}</ul></div>
+<div><h2>Contact</h2><ul>{reach}</ul></div>
 </div>
-<div class="foot-base"><span>&copy; <span data-year>2026</span> Omar Osama</span><span class="foot-legal"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/cookies.html">Cookies</a> <a href="/refund.html">Refunds</a></span></div>
+<div class="foot-base"><span>&copy; <span data-year>2026</span> Omar Osama. Created by Omar Osama.</span><span class="foot-legal"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/cookies.html">Cookies</a> <a href="/refund.html">Refunds</a></span></div>
 </div></footer>'''
 
 def jsonld(items):
@@ -112,7 +126,7 @@ def crumbs_ld(trail):
 
 pages = []  # (path, priority)
 
-def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noindex=False):
+def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noindex=False, before=""):
     og = og or "/assets/img/og/default.jpg"
     url = BASE + path
     full_title = f"{NAME} | Websites, Visual Identity and Interactive Projects" if title == NAME else f"{title} | {NAME}"
@@ -152,7 +166,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 {jsonld(ld) if ld else ""}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+{before}<a class="skip" href="#main">Skip to content</a>
 {header(cur or path)}
 <main id="main"{f' class="{main_class}"' if main_class else ""}>
 {body}
@@ -218,40 +232,122 @@ def work_items(slugs):
 <div class="meta"><a class="link arrow" href="/portfolio/{s}/">View project</a></div>{swatches(p)}</div></article>'''
     return out
 
+HEADLINE = "Building ideas into digital experiences."
+HERO_LEAD = "I create responsive websites, interactive experiences, and digital solutions through thoughtful planning, technology, and creativity."
+STATEMENT = ("I build websites and interactive digital experiences, design visual identities and interfaces, and explore how generative AI "
+             "can support creative work. I like to take a project from the first idea to a published result.")
+STEPS = [
+    ("Understand", "Work out what the project needs to say and who it is for, before choosing a layout or writing any code."),
+    ("Plan", "Turn the brief into structure, content and a sequence of pages or screens."),
+    ("Create", "Build it in HTML, CSS and JavaScript, developing the design and the working parts together."),
+    ("Refine", "Check spacing, alignment, states, alt text and wording, on a phone as well as on a desktop."),
+    ("Deliver", "Publish it where people can use it, and describe plainly what was built."),
+]
+FEATURED = ["bio-community", "bustan-al-daad", "flagverse"]
+
+def intro_block():
+    letters = ""
+    for k, ch in enumerate("OMAR OSAMA"):
+        letters += '<span class="sp"></span>' if ch == " " else f'<span class="lt"><span style="--i:{k}">{ch}</span></span>'
+    return f'''<div class="intro" id="intro" role="region" aria-label="Introduction">
+<button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+<div class="intro-stage" aria-hidden="true">
+<div class="intro-logo-wrap"><img class="intro-logo" src="/assets/brand/logo/omar-osama-dark-background-720.webp" width="720" height="90" alt=""></div>
+<p class="intro-name">{letters}</p>
+<p class="intro-line">{words(HEADLINE, 0)}</p>
+</div></div>
+'''
+
+def work_sel():
+    rows, prev = "", ""
+    for k, s in enumerate(FEATURED):
+        p = BYSLUG[s]; i = p["images"][p["cardImage"]]
+        ss = srcset(i["file"], i["w"], "(min-width: 60rem) 38rem, 92vw")
+        thumb = (f'<img src="/assets/img/projects/{e(i["file"])}"{ss} width="{i["w"]}" height="{i["h"]}" alt="{e(i["alt"])}" loading="lazy" decoding="async">')
+        ssp = srcset(i["file"], i["w"], "38rem")
+        pv = (f'<img{" class=\"is-active\"" if k == 0 else ""} src="/assets/img/projects/{e(i["file"])}"{ssp} width="{i["w"]}" height="{i["h"]}" alt="" loading="lazy" decoding="async">')
+        rows += (f'<li class="fx" style="--i:{k}"{" data-first" if k == 0 else ""}><a href="/portfolio/{s}/"><span class="num">{k+1:02d}</span>'
+                 f'<span class="wl-body"><b>{e(p["name"])}</b><span class="mono">{e(p["category"])} / {e(p["status"])}</span><span class="wl-desc">{e(p["short"])}</span></span>'
+                 f'<span class="wthumb">{thumb}</span></a></li>')
+        prev += pv
+    return f'<div class="work-sel"><ol class="work-list">{rows}</ol><div class="work-preview" aria-hidden="true">{prev}</div></div>'
+
+def what_rows():
+    anchor = {"web": "web-development", "visual": "visual-communication", "ai": "ai-assisted-creative-work", "interactive": "interactive-experiences", "planning": "project-planning"}
+    out = ""
+    for k, a in enumerate(site["areas"], 1):
+        out += (f'<li class="fx" style="--i:{k}"><span class="num">{k:02d}</span><div class="wid-body"><h3><a href="/what-i-do/#{anchor[a["id"]]}">{e(a["title"])}</a></h3>'
+                f'<div class="more"><div><p>{e(a["line"])}</p></div></div></div><span class="tag">{e(a["level"])}</span></li>')
+    return f'<ol class="wid">{out}</ol>'
+
+def steps_block():
+    stage = '<div class="stage" aria-hidden="true"><span class="big-n">01</span><span class="big-w">Understand</span></div>'
+    lis = "".join(f'<li class="step" data-n="{k:02d}" data-w="{e(w)}"><span class="sn mono">{k:02d}</span><h3>{e(w)}</h3><p>{e(t)}</p></li>' for k, (w, t) in enumerate(STEPS, 1))
+    return f'<div class="story">{stage}<ol class="steps">{lis}</ol></div>'
+
 def home():
+    mail = next((c for c in CH if c["id"] == "email"), None)
+    wa = next((c for c in CH if c["id"] == "whatsapp"), None)
+    ctas = (f'<a class="btn btn-primary" href="{e(mail["href"])}">Email me</a>' if mail else "") + (f'<a class="btn btn-ghost" href="{e(wa["href"])}" rel="noopener noreferrer">Message on WhatsApp</a>' if wa else "")
+    interests = "".join(f"<li>{e(i)}</li>" for i in site["interests"][:5])
     body = f'''
-<section class="hero hero-center"><div class="wrap">
-<h1><span class="mask"><span style="--i:1">Omar Osama</span></span></h1>
-<p class="lead fade-in" style="--i:2">{e(site["positioning"])}</p>
-<div class="hero-actions fade-in" style="--i:3"><a class="btn btn-primary" href="/about/">About me</a><a class="btn btn-ghost" href="/contact/">Get in touch</a></div>
+<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-grid">
+<div class="hero-copy" data-reveal data-hero>
+<h1 id="hero-h"><span class="h1-name">Omar Osama</span><span class="vh">: </span><span class="h1-line">{words(HEADLINE, 0)}</span></h1>
+<p class="lead fx" style="--i:7">{e(HERO_LEAD)}</p>
+<div class="hero-actions fx" style="--i:8"><a class="btn btn-primary" href="/portfolio/">Explore My Work</a><a class="btn btn-ghost" href="/about/">About Me</a></div>
+</div>
+<div class="hero-visual fx" style="--i:4" aria-hidden="true">
+<span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
+<img class="hero-icon" src="/assets/brand/logo/omar-osama-brand-icon.webp" srcset="/assets/brand/logo/omar-osama-brand-icon-480.webp 480w, /assets/brand/logo/omar-osama-brand-icon.webp 849w" sizes="(min-width: 60rem) 28rem, 70vw" width="849" height="371" alt="">
+<span class="hero-cap mono">{e(site["tagline"])}</span>
+</div>
 </div></section>
 
-<section class="section rule-top" id="areas" aria-labelledby="areas-h"><div class="wrap">
-<div class="sec-head"><span class="mono eyebrow">What I do</span><h2 id="areas-h">Five areas I work in and explore</h2></div>
-{areas_rows()}
-<p class="note" style="margin-top:var(--s5)">The labels show how much evidence there is behind each area. They are not skill ratings, and none is offered here as a paid service. <a class="link" href="/what-i-do/">See the details</a>.</p>
+<section class="section about-home" id="about" aria-labelledby="ab-h"><div class="wrap">
+<div class="split"><p class="mono sec-no">01 / About</p><div>
+<h2 id="ab-h" class="vh">About Omar Osama</h2>
+<p class="statement" data-words>{" ".join(f'<span class="sw">{e(w)}</span>' for w in STATEMENT.split(" "))}</p>
+<div class="facts">
+<div class="fx" style="--i:1"><h3 class="mono">How I work</h3><p>I start with what a project needs to say and who it is for, build it in a structured way, check the details, and publish it where people can use it.</p></div>
+<div class="fx" style="--i:2"><h3 class="mono">Interests</h3><ul class="dots">{interests}</ul></div>
+<div class="fx" style="--i:3"><h3 class="mono">Languages</h3><p>Arabic and English.</p><p><a class="link arrow" href="/about/">More about me</a></p></div>
+</div></div></div></div></section>
+
+<section class="section alt" id="areas" aria-labelledby="areas-h"><div class="wrap">
+<div class="split"><p class="mono sec-no">02 / What I do</p><div>
+<h2 id="areas-h" class="fx">Five areas I work in and explore</h2>
+{what_rows()}
+<p class="note fx">The labels show how much evidence there is behind each area. They are not skill ratings, and none is offered here as a paid service. <a class="link" href="/what-i-do/">See the details</a>.</p>
+</div></div></div></section>
+
+<section class="section" id="work" aria-labelledby="work-h"><div class="wrap">
+<div class="sec-head row"><div><p class="mono sec-no">03 / Selected work</p><h2 id="work-h" class="fx">Built, published and described plainly</h2></div><a class="btn btn-primary fx" href="/portfolio/">Explore All Projects</a></div>
+{work_sel()}
 </div></section>
 
-<section class="section alt" id="approach" aria-labelledby="ap-h"><div class="wrap">
-<div class="sec-head row"><div><span class="mono eyebrow">My approach</span><h2 id="ap-h">How I like to work</h2></div><a class="link arrow" href="/approach/">Principles in detail</a></div>
-{approach_rows()}
+<section class="section dark on-dark" id="approach" aria-labelledby="ap-h"><div class="wrap">
+<div class="sec-head row"><div><p class="mono sec-no">04 / My approach</p><h2 id="ap-h" class="fx">Five steps from idea to published result</h2></div><a class="link arrow fx" href="/approach/">My working principles</a></div>
+{steps_block()}
 </div></section>
 
 <section class="section" id="tech" aria-labelledby="tech-h"><div class="wrap">
-<div class="sec-head"><span class="mono eyebrow">Technology and tools</span><h2 id="tech-h">What appears in my work</h2></div>
+<div class="sec-head"><p class="mono sec-no">05 / Technology and tools</p><h2 id="tech-h" class="fx">What appears in my work</h2></div>
 {tech_grid()}
-<p class="note" style="margin-top:var(--s5)">Listed by where it appears, with no proficiency ratings.</p>
+<p class="note">Listed by where it appears, with no proficiency ratings.</p>
 </div></section>
 
-<section class="section alt quiet-link" aria-label="Portfolio"><div class="wrap"><p class="mono">Portfolio</p>
-<p class="lead" style="margin:var(--s2) 0 0"><a class="link arrow" href="/portfolio/">Projects I Have Built</a></p></div></section>
-
 <section class="section dark on-dark contact-band" id="contact" aria-labelledby="ct-h"><div class="wrap">
-<span class="mono eyebrow">Contact</span><h2 id="ct-h" class="big">Questions, feedback or an idea? Get in touch.</h2>
-<div class="hero-actions"><a class="btn btn-primary" href="/contact/">Contact me</a></div>
+<p class="mono sec-no">06 / Contact</p>
+<div class="grid"><div>
+<h2 id="ct-h" class="big fx">Have an idea worth building?</h2>
+<p class="lead fx" style="--i:1">Questions, feedback or an idea for a project are welcome. Choose whichever way is easiest for you.</p>
+<div class="hero-actions fx" style="--i:2">{ctas}</div>
+</div>
+<div class="fx" style="--i:2">{contact_list()}</div></div>
 </div></section>'''
     ld = [PERSON, WEBSITE, {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": NAME, "description": site["standardDescription"], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}, "inLanguage": "en"}]
-    page("/", NAME, "Omar Osama is a student and independent digital creator in Cairo working on websites, interactive projects, visual identity and AI-assisted creative work.", body, ld)
+    page("/", NAME, "Omar Osama is a student and independent digital creator in Cairo working on websites, interactive projects, visual identity and AI-assisted creative work.", body, ld, before=intro_block())
 
 # ---------- about ----------
 def about():

@@ -58,3 +58,6 @@
 - Added a meta Content Security Policy and a referrer policy to every page.
 - Logo WebP kept lossless: re-encoding the flat artwork lossy would save about 5 KB but alter the official artwork.
 - Added WEBSITE_AUDIT_AND_OPTIMIZATION_REPORT.md.
+
+## 2026-12-27 (branch redesign/signature-experience)
+- Homepage redesign with once-per-session skippable intro, new header and mobile menu, new footer, selected-work preview, approach scroll story. See docs/redesign/.
