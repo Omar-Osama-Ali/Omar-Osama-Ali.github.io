@@ -51,3 +51,10 @@
 - `MediaQueryList` listener falls back to `addListener`; hero heading has a non-clamp fallback size.
 - Large displays: root font size scales at 100rem, 140rem and 200rem so 2560 and 3840 wide screens stay balanced.
 - Added `_src/check.py` (file integrity, ids, metadata, contact, portfolio order versus JSON-LD, sitemap versus canonicals, robots, CSS references, em dash).
+
+## 2026-12-27 Audit and optimization
+- Google Search Console verification tag set in `_src/data/site.json` and emitted on the homepage only.
+- Stylesheet inlined at build time (source stays `assets/css/site.css`): removes the render-blocking request and the CSS to font request chain. Pages render pixel-identically (compared at 320, 390, 768 and 1440px).
+- Added a meta Content Security Policy and a referrer policy to every page.
+- Logo WebP kept lossless: re-encoding the flat artwork lossy would save about 5 KB but alter the official artwork.
+- Added WEBSITE_AUDIT_AND_OPTIMIZATION_REPORT.md.

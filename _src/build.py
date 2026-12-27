@@ -23,6 +23,18 @@ def _vhash(rel):
     try: return hashlib.sha1(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), rel), "rb").read()).hexdigest()[:8]
     except Exception: return "0"
 V_CSS, V_JS = _vhash("assets/css/site.css"), _vhash("assets/js/site.js")
+import base64
+def _inline_css():
+    """Inline the stylesheet (removes the render-blocking request). Source stays assets/css/site.css."""
+    t = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/css/site.css"), encoding="utf-8").read()
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    t = t.replace("../fonts/", "/assets/fonts/")
+    return "\n".join(l.strip() for l in t.splitlines() if l.strip())
+INLINE_CSS = _inline_css()
+BOOT_JS = 'document.documentElement.className="js"'
+BOOT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(BOOT_JS.encode()).digest()).decode()
+CSP = ("default-src 'self'; script-src 'self' '" + BOOT_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'")
 
 def write(rel, text):
     path = os.path.join(ROOT, rel)
@@ -111,6 +123,8 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -133,8 +147,8 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 <link rel="preload" href="/assets/brand/logo/omar-osama-primary-light.webp" as="image">
 <link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v={V_CSS}">
-<script>document.documentElement.className="js"</script>
+<style>{INLINE_CSS}</style>
+<script>{BOOT_JS}</script>
 {jsonld(ld) if ld else ""}
 </head>
 <body>
@@ -151,6 +165,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
     depth = 0 if path.endswith(".html") or path == "/" else len(path.strip("/").split("/"))
     pre = "../" * depth if depth else "./"
     doc = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{pre}', doc)
+    doc = re.sub(r'url\("/(?!/)', lambda m: f'url("{pre}', doc)
     doc = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + re.sub(r'(^|, )/', lambda k: k.group(1) + pre, m.group(1)) + '"', doc)
     rel = path.strip("/") if path.endswith(".html") else path.strip("/") + "/index.html" if path != "/" else "index.html"
     write(rel, doc)
