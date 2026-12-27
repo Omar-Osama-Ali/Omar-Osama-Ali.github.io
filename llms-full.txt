@@ -172,7 +172,6 @@ Page: https://omar-osama-ali.github.io/contact/
 - https://omar-osama-ali.github.io/terms.html
 - https://omar-osama-ali.github.io/cookies.html
 - https://omar-osama-ali.github.io/refund.html
-- https://omar-osama-ali.github.io/links/
 
 ## 13. Documentation index
 - https://omar-osama-ali.github.io/docs/AI_CONTEXT.md

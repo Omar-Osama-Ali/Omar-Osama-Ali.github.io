@@ -11,7 +11,6 @@ Omar Osama is a personal website and portfolio. The public name is "Omar Osama".
 - [Approach](https://omar-osama-ali.github.io/approach/): seven working principles
 - [Portfolio](https://omar-osama-ali.github.io/portfolio/): "Projects I have built", six projects in a fixed order with equal weight
 - [Contact](https://omar-osama-ali.github.io/contact/): public contact routes
-- [Links](https://omar-osama-ali.github.io/links/): short link page
 - Policies: [Privacy](https://omar-osama-ali.github.io/privacy.html), [Terms](https://omar-osama-ali.github.io/terms.html), [Cookies](https://omar-osama-ali.github.io/cookies.html), [Refunds](https://omar-osama-ali.github.io/refund.html)
 
 ## Projects (six, in site order; each is known by a descriptive heading and a secondary project name)

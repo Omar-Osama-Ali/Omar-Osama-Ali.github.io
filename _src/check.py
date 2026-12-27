@@ -8,7 +8,7 @@ errs = []
 def bad(m): errs.append(m)
 pages = []
 for d, _, fs in os.walk(ROOT):
-    if set(os.path.relpath(d, ROOT).split(os.sep)) & {"_src", "node_modules", ".git", "docs", "assets", "WEBSITE_OPTIMIZATION"}: continue
+    if set(os.path.relpath(d, ROOT).split(os.sep)) & {"_src", "node_modules", ".git", "docs", "assets", "links", "WEBSITE_OPTIMIZATION"}: continue
     for f in fs:
         if f.endswith(".html"): pages.append(os.path.join(d, f))
 def route(p):

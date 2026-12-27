@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-27
+- Removed /links/ from the sitemap and llms.txt: that address is served by the separate links repository, not by this one.
 - Terms and Refund pages now match the homepage: no paid services are offered.
 
 ## 2026-12-26 audit and optimization

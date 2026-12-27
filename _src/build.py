@@ -452,10 +452,6 @@ def legal_pages():
 
 # ---------- machine-readable files ----------
 def sitemap():
-    if "/links/" not in pages:
-        h = hashlib.sha1(open(os.path.join(ROOT, "links/index.html"), "rb").read()).hexdigest()
-        if LASTMOD.get("/links/", {}).get("hash") != h: LASTMOD["/links/"] = {"hash": h, "date": TODAY}
-        pages.append("/links/")
     pri = {"/": "1.0", "/portfolio/": "0.9"}
     u = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{LASTMOD[p]["date"]}</lastmod><priority>{pri.get(p, '0.8' if p.count('/') == 2 and p != '/' else '0.7')}</priority></url>\n" for p in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{u}</urlset>\n')
@@ -477,7 +473,6 @@ Omar Osama is a personal website and portfolio. The public name is "Omar Osama".
 - [Approach]({BASE}/approach/): seven working principles
 - [Portfolio]({BASE}/portfolio/): "Projects I have built", six projects in a fixed order with equal weight
 - [Contact]({BASE}/contact/): public contact routes
-- [Links]({BASE}/links/): short link page
 - Policies: [Privacy]({BASE}/privacy.html), [Terms]({BASE}/terms.html), [Cookies]({BASE}/cookies.html), [Refunds]({BASE}/refund.html)
 
 ## Projects (six, in site order; each is known by a descriptive heading and a secondary project name)
