@@ -158,6 +158,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 <link rel="icon" href="/assets/brand/favicon/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/brand/favicon/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/brand/logo/omar-osama-primary-light.webp" as="image">
 <link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -166,7 +167,8 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
 {jsonld(ld) if ld else ""}
 </head>
 <body>
-{before}<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+{before}
 {header(cur or path)}
 <main id="main"{f' class="{main_class}"' if main_class else ""}>
 {body}
@@ -246,15 +248,14 @@ STEPS = [
 FEATURED = ["bio-community", "bustan-al-daad", "flagverse"]
 
 def intro_block():
-    letters = ""
-    for k, ch in enumerate("OMAR OSAMA"):
-        letters += '<span class="sp"></span>' if ch == " " else f'<span class="lt"><span style="--i:{k}">{ch}</span></span>'
+    M = "/assets/media/intro/"
     return f'''<div class="intro" id="intro" role="region" aria-label="Introduction">
 <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
 <div class="intro-stage" aria-hidden="true">
-<div class="intro-logo-wrap"><img class="intro-logo" src="/assets/brand/logo/omar-osama-dark-background-720.webp" width="720" height="90" alt=""></div>
-<p class="intro-name">{letters}</p>
-<p class="intro-line">{words(HEADLINE, 0)}</p>
+<video class="intro-video" id="intro-video" muted playsinline preload="none"></video>
+<picture class="intro-still" hidden><source media="(orientation: portrait)" srcset="{M}signature-reveal-9x16-final.webp"><img src="{M}signature-reveal-16x9-final.webp" width="1920" height="1080" alt=""></picture>
+<a hidden tabindex="-1" class="intro-src" data-o="landscape" href="{M}signature-reveal-16x9.mp4"></a>
+<a hidden tabindex="-1" class="intro-src" data-o="portrait" href="{M}signature-reveal-9x16.mp4"></a>
 </div></div>
 '''
 
@@ -299,7 +300,7 @@ def home():
 </div>
 <div class="hero-visual fx" style="--i:4" aria-hidden="true">
 <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
-<img class="hero-icon" src="/assets/brand/logo/omar-osama-brand-icon.webp" srcset="/assets/brand/logo/omar-osama-brand-icon-480.webp 480w, /assets/brand/logo/omar-osama-brand-icon.webp 849w" sizes="(min-width: 60rem) 28rem, 70vw" width="849" height="371" alt="">
+<div class="hero-icon-wrap"><img class="hero-icon" src="/assets/brand/logo/omar-osama-brand-icon.webp" srcset="/assets/brand/logo/omar-osama-brand-icon-480.webp 480w, /assets/brand/logo/omar-osama-brand-icon.webp 849w" sizes="(min-width: 60rem) 20rem, 60vw" width="849" height="371" alt=""><video class="hero-loop" muted playsinline preload="none" tabindex="-1"></video><a hidden tabindex="-1" class="loop-src" href="/assets/media/hero/brand-icon-loop-512.webm"></a></div>
 <span class="hero-cap mono">{e(site["tagline"])}</span>
 </div>
 </div></section>

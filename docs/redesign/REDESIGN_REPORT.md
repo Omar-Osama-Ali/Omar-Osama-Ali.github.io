@@ -4,7 +4,7 @@ Main is untouched. Nothing here is live until the branch is merged.
 
 ## What changed
 - Homepage rebuilt: header, hero (headline "Building ideas into digital experiences.", Explore My Work, About Me), About, What I Do (editorial rows that expand on hover or focus, always open on touch), Selected Work (Bio Community, Bustan Al-Daad, FLAGVERSE with a preview that follows hover or focus, Explore All Projects), My Approach (Understand, Plan, Create, Refine, Deliver, sticky numeral follows scroll), Technology and tools (unchanged content, no ratings), Contact ("Have an idea worth building?", all six verified channels), Footer (logo, pages, social, contact, copyright, "Created by Omar Osama.").
-- Intro: plays once per browsing session on the homepage, about 3 seconds, Skip intro button and Escape, never shown with reduced motion or without JavaScript, auto-hides after 8 seconds even if the script fails.
+- Intro: the official Signature Reveal video (3 s) plays once per browsing session on the homepage, Skip intro button and Escape, never shown with reduced motion or without JavaScript, auto-hides after 8 seconds even if the script fails.
 - Header: transparent at top, solid after scrolling, four items (Home, About, Work, Contact). Mobile menu is a full-screen panel with numbered links, a secondary list and staggered entrance, scroll lock, Escape and focus loop.
 - Footer now on every page. Source: `_src/build.py`, `assets/css/site.css`, `assets/js/site.js`, `_src/data/site.json` (nav).
 - No new dependencies. No GSAP, Lottie or WebGL: CSS plus about 150 lines of vanilla JS.
@@ -28,3 +28,14 @@ Main is untouched. Nothing here is live until the branch is merged.
 
 ## Not tested
 Live deployment, Firefox, Safari, real phones, old browsers, screen readers, the official animation files (missing).
+
+## Update: official animations integrated (second pass)
+All 20 archive parts were received, verified and inventoried (`ANIMATION_INVENTORY.md`, `animation-inventory.csv`).
+- The temporary static-logo reveal was replaced by the official Signature Reveal (16x9 and 9x16 MP4). Skip button and Escape remain. If the video cannot start, the official final frame shows for 1.3 s. The intro waits for nothing else, and a hard cap ends it after 6.5 s.
+- Hero: official transparent icon loop layered over the static icon (Chrome, Edge, Firefox, Android). Safari and iOS keep the static icon.
+- Favicons: official static set installed. Web manifest updated and linked.
+- Files changed: `_src/build.py`, `assets/css/site.css`, `assets/js/site.js`, `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `assets/brand/favicon/*`, new `assets/media/intro/*` and `assets/media/hero/*`, generated pages, docs.
+
+Tests in real Chrome 159 (H.264 capable): intro plays on desktop (16x9 file) and phone (9x16 file), skip works, repeat visit and reload do not replay it or fetch the video, blocked-video fallback works, reduced motion loads no video, widths 320 to 3840 without overflow or console errors, axe 0 violations on 18 pages, `check.py` PASS. Lighthouse mobile first visit: performance 99, accessibility 100, best practices 100, SEO 100 (LCP 2.1 s).
+
+Remaining: Safari, iOS, Firefox and real Android devices untested. There is no automatic preview URL: GitHub Pages serves only `main`.

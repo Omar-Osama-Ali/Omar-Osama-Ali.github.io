@@ -50,10 +50,26 @@
     setTimeout(function () { root.classList.add("reveal-all"); }, 6000);
   }
 
-  /* intro */
+  /* intro: official Signature Reveal video, with a still-image fallback */
+  function startLoop() {
+    var lv = $(".hero-loop"), ls = $(".loop-src");
+    if (!lv || !ls || reduce) return;
+    var ua = navigator.userAgent;
+    /* VP9 with transparency is not reliable in Safari or on iOS: keep the static icon there */
+    var webkitOnly = /Safari/.test(ua) && !/Chrome|Chromium|Android|Edg|OPR|Firefox|FxiOS|CriOS/.test(ua);
+    if (webkitOnly || /iPhone|iPad|iPod/.test(ua) || !lv.canPlayType || !lv.canPlayType('video/webm; codecs="vp9"')) return;
+    var runs = 0;
+    lv.src = ls.href; lv.muted = true;
+    lv.addEventListener("playing", function once() {
+      lv.removeEventListener("playing", once);
+      lv.classList.add("is-on"); lv.parentNode.classList.add("loop-on");
+    });
+    lv.addEventListener("ended", function () { runs++; if (runs < 2) { lv.currentTime = 0; var q = lv.play(); if (q && q.catch) q.catch(function () {}); } });
+    var q = lv.play(); if (q && q.catch) q.catch(function () {});
+  }
   var intro = $("#intro");
   if (intro && root.classList.contains("intro-pending")) {
-    var targets = $$("header,main,footer,.skip"), skip = $("#intro-skip"), ended = false, timer;
+    var targets = $$("header,main,footer,.skip"), skip = $("#intro-skip"), vid = $("#intro-video"), ended = false, cap;
     targets.forEach(function (t) { t.setAttribute("inert", ""); });
     root.classList.add("intro-lock");
     if (skip) skip.focus({ preventScroll: true });
@@ -61,27 +77,43 @@
       intro.classList.add("is-done");
       root.classList.remove("intro-pending", "intro-landing", "intro-lock");
       targets.forEach(function (t) { t.removeAttribute("inert"); });
-      startReveals();
+      if (vid) { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {} }
+      startReveals(); startLoop();
     };
     var end = function (fast) {
-      if (ended) return; ended = true; clearTimeout(timer);
+      if (ended) return; ended = true; clearTimeout(cap);
       try { sessionStorage.setItem("oo-intro", "1"); } catch (e) {}
-      var wrap = $(".intro-logo-wrap", intro), tgt = $(".site-header .brand img");
       intro.classList.add("is-leaving"); if (fast) intro.classList.add("is-fast");
       root.classList.add("intro-landing");
-      if (!fast && wrap && tgt) {
-        var a = wrap.getBoundingClientRect(), b = tgt.getBoundingClientRect();
-        if (a.width && b.width) {
-          wrap.style.transform = "translate(" + ((b.left + b.width / 2) - (a.left + a.width / 2)) + "px," + ((b.top + b.height / 2) - (a.top + a.height / 2)) + "px) scale(" + (b.width / a.width) + ")";
-        }
-      }
-      setTimeout(done, fast ? 280 : 900);
+      setTimeout(done, fast ? 300 : 650);
+    };
+    var fallback = function () {
+      var st = $(".intro-still", intro);
+      if (st) st.removeAttribute("hidden");
+      if (vid) vid.style.display = "none";
+      setTimeout(function () { end(false); }, 1300);
     };
     if (skip) skip.addEventListener("click", function () { end(true); });
     d.addEventListener("keydown", function (e) { if (e.key === "Escape") end(true); });
-    timer = setTimeout(function () { end(false); }, Math.max(300, 3000 - (window.performance ? performance.now() : 0)));
+    cap = setTimeout(function () { end(false); }, 6500);
+    if (vid) {
+      var portrait = false;
+      try { portrait = matchMedia("(orientation: portrait)").matches; } catch (e) {}
+      var src = $('.intro-src[data-o="' + (portrait ? "portrait" : "landscape") + '"]', intro);
+      if (!src) fallback();
+      else {
+        vid.muted = true; vid.src = src.href;
+        vid.addEventListener("ended", function () { setTimeout(function () { end(false); }, 450); });
+        vid.addEventListener("error", fallback);
+        var started = false;
+        vid.addEventListener("playing", function () { started = true; });
+        var pr = vid.play();
+        if (pr && pr.catch) pr.catch(fallback);
+        setTimeout(function () { if (!started && !ended) fallback(); }, 3000);
+      }
+    } else fallback();
   } else {
-    startReveals();
+    startReveals(); startLoop();
   }
 
   /* about: words brighten with scroll position (no scroll hijacking) */
@@ -133,7 +165,7 @@
   }
 
   /* hero: gentle pointer parallax on fine-pointer devices only */
-  var icon = $(".hero-icon");
+  var icon = $(".hero-icon-wrap");
   if (icon && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     var raf = 0;
     addEventListener("mousemove", function (e) {
