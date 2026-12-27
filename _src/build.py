@@ -105,7 +105,7 @@ def page(path, title, desc, body, ld=None, og=None, cur=None, main_class="", noi
     url = BASE + path
     full_title = f"{NAME} | Websites, Visual Identity and Interactive Projects" if title == NAME else f"{title} | {NAME}"
     assert len(desc) <= 175, (path, len(desc))
-    VERIFY = "".join(f'\n<meta name="{n}" content="{e(v)}">' for n, v in (("google-site-verification", site.get("googleSiteVerification")), ("msvalidate.01", site.get("bingSiteVerification"))) if v)
+    VERIFY = "".join(f'\n<meta name="{n}" content="{e(v)}">' for n, v in (("google-site-verification", site.get("googleSiteVerification")), ("msvalidate.01", site.get("bingSiteVerification"))) if v and path == "/")
     doc = f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
