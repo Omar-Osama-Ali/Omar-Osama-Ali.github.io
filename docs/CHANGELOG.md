@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-27
+- Terms and Refund pages now match the homepage: no paid services are offered.
+
 ## 2026-12-26 audit and optimization
 - Removed the public site archive omar-osama-site.zip (still present in git history).
 - Links page brought into line with the site: canonical, share tags, icons, official logo, structured data, readable contrast and text size. Added it to the sitemap (17 URLs) and llms.txt.

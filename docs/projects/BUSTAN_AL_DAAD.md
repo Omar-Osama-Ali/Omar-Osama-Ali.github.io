@@ -48,7 +48,7 @@ Reported by Omar:
 - Role and contribution list
 - Concept and visual refinement
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-26):
+Seen in the code or on screen (repository cloned and inspected 2026-12-27):
 - README calling it a first playable version
 - ES module structure
 - Three.js loaded from a CDN

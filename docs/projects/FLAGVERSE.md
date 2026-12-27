@@ -49,7 +49,7 @@ Reported by Omar:
 - Role and contribution list
 - Live and playable status
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-26):
+Seen in the code or on screen (repository cloned and inspected 2026-12-27):
 - Modules for game, scoring, questions, map, storage and UI
 - A 195-entry country database
 - D3 and TopoJSON map code

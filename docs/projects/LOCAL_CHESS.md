@@ -49,7 +49,7 @@ Reported by Omar:
 - Completed status
 - Check, checkmate and draw detection
 
-Seen in the code or on screen (repository cloned and inspected 2026-12-26):
+Seen in the code or on screen (repository cloned and inspected 2026-12-27):
 - Single index.html file
 - Code for castling, en passant, promotion, stalemate, insufficient material and repetition
 - Board theme, piece set and time control setup screen

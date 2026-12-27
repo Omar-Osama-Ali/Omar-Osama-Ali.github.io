@@ -433,16 +433,16 @@ LEGAL = [
  ("/terms.html", "Terms of Use", "Terms of use for the Omar Osama website: general information, portfolio content and liability.", [
   ("Using this site", "This site presents the work and interests of Omar Osama. It is for general information and may change at any time."),
   ("Portfolio content", "Portfolio work and images are shown as examples of my work. Please do not copy or reuse them without permission. Brand names shown belong to their respective owners."),
-  ("Projects for others", "Scope, price and timing for any project are agreed in writing before work begins. I do not complete graded assignments or impersonate anyone."),
+  ("No paid services", "Nothing on this site is offered as a paid service, and the site takes no orders. Getting in touch does not create any agreement."),
   ("Liability", "The site is provided as is, without guarantees. Questions: {email}.")]),
  ("/cookies.html", "Cookie Policy", "Cookie policy for the Omar Osama website: this site sets no cookies and loads no analytics.", [
   ("Cookies", "This website sets no cookies and loads no analytics or advertising scripts."),
   ("Third-party requests", "This site loads its fonts and images from its own server. WhatsApp, LinkedIn, GitHub and the project websites may set their own cookies if you open those links."),
   ("Your choices", "You can block or delete cookies in your browser settings. This site works the same either way.")]),
- ("/refund.html", "Refund Policy", "Refund policy for the Omar Osama website: the site takes no payments and project terms are agreed in writing.", [
-  ("Payments", "This website does not take payments."),
-  ("Project terms", "Fees, payment schedule, revisions and any refund or cancellation terms are agreed in writing with each client before work starts."),
-  ("If something is wrong", "Contact me first at {email} so we can try to resolve it.")]),
+ ("/refund.html", "Refund Policy", "Refund policy for the Omar Osama website: it sells no products or services and has no checkout.", [
+  ("No sales", "This website sells no products or services and has no checkout, so there are no orders to refund."),
+  ("Payment links", "The links page has personal Telda and InstaPay links. They open those providers' own services, and their terms apply to any transfer."),
+  ("If something is wrong", "If you sent money by mistake or have a question about a transfer, email {email}.")]),
 ]
 def legal_pages():
     for path, title, desc, secs in LEGAL:

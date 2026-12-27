@@ -1,6 +1,6 @@
 # AI Project Index: Omar Osama
 
-Registry of the six portfolio projects, in site order (descriptive heading first, project name second). Generated from the site data on 2026-12-26. Evidence labels: **Reported** (from Omar, not audited), **Seen** (in repository code or on screen), **Not confirmed** (do not state as fact). Project context (personal, educational, client, paid) was not supplied for any project and must not be assigned.
+Registry of the six portfolio projects, in site order (descriptive heading first, project name second). Generated from the site data on 2026-12-27. Evidence labels: **Reported** (from Omar, not audited), **Seen** (in repository code or on screen), **Not confirmed** (do not state as fact). Project context (personal, educational, client, paid) was not supplied for any project and must not be assigned.
 
 | Project | Category | Status | Live URL | Repository | Case study |
 |---|---|---|---|---|---|
