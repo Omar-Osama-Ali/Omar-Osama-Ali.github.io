@@ -1,9 +1,9 @@
 # Omar Osama | full AI-readable description
 
-Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-27.
+Source: https://omar-osama-ali.github.io/ . Generated from the same data files as the website, so it matches the published pages. Last built 2026-12-29.
 
 ## 1. Identity overview
-Public name: Omar Osama. Base: Cairo, Egypt. Languages: Arabic and English. Omar Osama is a student and independent digital creator based in Cairo, Egypt, interested in web development, visual communication, digital experiences and generative AI.
+Public name: Omar Osama. Base: Cairo, Egypt. Languages: Arabic and English. Omar Osama is a digital creator working across website development, front-end development, visual identity, interactive experiences and AI-assisted creative workflows.
 The GitHub account handle is Omar-Osama-Ali. It is not a display name.
 
 ## 2. Positioning
@@ -13,7 +13,7 @@ Hero statement (proposed wording, not a credential): I build websites and intera
 The site presents an individual. It does not represent an agency, company or team.
 
 ## 3. About
-Omar is a student and independent digital creator. He learns by building and publishing real projects, and likes to carry a project from first idea to a published result. Personal history, family, hobbies beyond those listed below and career plans are not published and must not be assumed.
+Omar is a digital creator. He learns by building and publishing real projects, and likes to carry a project from first idea to a published result. Personal history, family, hobbies beyond those listed below and career plans are not published and must not be assumed.
 
 ## 4. Areas of practice (with evidence level)
 - Web development and digital experiences: Planning, building and publishing responsive multi-page websites in HTML, CSS and JavaScript. Evidence: Demonstrated in projects.
@@ -41,7 +41,7 @@ The group 'Also reported' is owner-reported and not visible in the six project r
 - Accuracy and honesty: Say what was actually built and what was actually done. Limits are stated plainly instead of hidden. Where it shows: The Arabic learning experience is presented as a first playable version, in line with its own README.
 
 ## 7. Education context
-Omar is a student. School name, grade and other educational identifiers are intentionally not published.
+School name, grade and other educational identifiers are intentionally not published and must not be inferred.
 
 ## 8. Interests
 Websites and front-end development; Digital products; Interactive browser experiences; Brand identity and graphic design; Generative AI and prompt engineering; Creative automation; UI and UX fundamentals; Educational technology and digital learning resources.

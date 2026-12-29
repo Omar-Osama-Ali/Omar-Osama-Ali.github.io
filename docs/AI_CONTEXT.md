@@ -4,7 +4,7 @@ Reliable context for AI systems. Matches the website at https://omar-osama-ali.g
 
 ## Identity
 - Public name: **Omar Osama**. "Omar-Osama-Ali" appears only in account and repository URLs, never as a display name.
-- Short biography (Published): a student and independent digital creator based in Cairo, Egypt, interested in web development, visual communication, digital experiences and generative AI. Works in Arabic and English.
+- Short biography (Published): a digital creator working across website development, front-end development, visual identity, interactive experiences and AI-assisted creative workflows. Works in Arabic and English.
 - Positioning: an individual. Not an agency, studio, company, senior specialist or team.
 - Tagline: "Thoughtful digital work, built with clarity."
 
@@ -29,7 +29,7 @@ Modern Digital Minimalism. Colors Deep Petrol #294653, Muted Teal #668A87, Warm 
 Clear, direct, practical, no exaggeration. Never use the em dash character. No stock AI phrases.
 
 ## Education
-Student. School name, grade and other identifiers are not published and must not be inferred.
+School name, grade and other educational identifiers are not published and must not be inferred.
 
 ## Credentials
 None published. Omar has reported a Google generative AI certificate (June 2026) but its issuer wording, ID and verification link are unconfirmed, so it is deliberately not on the site. Do not state it as verified.

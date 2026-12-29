@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-29 production release
+- Positioning updated everywhere (homepage meta, About, schema, site.json, llms.txt, llms-full.txt, AI_CONTEXT.md): "a digital creator working across website development, front-end development, visual identity, interactive experiences and AI-assisted creative workflows". The student wording was removed from public positioning.
+- Privacy, Cookies and Contact wording corrected: no cookies, analytics, advertising or forms, but one session-storage entry (oo-intro) for the intro and ordinary GitHub Pages server logs.
+- Displayed phone numbers use non-breaking spaces.
+- check.py now fails if the old student positioning reappears.
+- Added docs/CONTACT_PRIVACY_REVIEW.md and docs/WEBSITE_FINAL_PRODUCTION_REPORT.md. Contact details were not changed.
 ## 2026-12-27
 - Removed /links/ from the sitemap and llms.txt: that address is served by the separate links repository, not by this one.
 - Terms and Refund pages now match the homepage: no paid services are offered.

@@ -12,7 +12,7 @@ Static multi-page site on GitHub Pages. Clean directory routes: each route is a 
 | /contact/ | Phone, WhatsApp, email, LinkedIn and GitHub as large tappable rows |
 | /links/ | Served by the separate Omar-Osama-Ali/links repository, which overrides the links/ folder here |
 | /404.html, /401.html | Custom error pages in the shared layout (noindex) |
-| /privacy.html, /terms.html, /cookies.html, /refund.html | Policy pages, same URLs as before, rewritten to match this site (no analytics, no cookies, self-hosted fonts) |
+| /privacy.html, /terms.html, /cookies.html, /refund.html | Policy pages, same URLs as before, rewritten to match this site (no analytics, no cookies, one session-storage flag for the intro, self-hosted fonts) |
 | /now/ | Not built: there is no supplied information about current learning to support it |
 
 Navigation: Home, About, What I Do, Approach, Portfolio, Contact (primary action). The menu collapses below 60rem. The footer is compact: Home, About, Portfolio, Contact, LinkedIn, GitHub, plus a small policy link row.

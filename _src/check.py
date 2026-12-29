@@ -34,6 +34,7 @@ for p in pages:
     if chr(0x2014) in s: bad(f"{r}: em dash")
     if s.count("<h1") != 1: bad(f"{r}: h1 count {s.count('<h1')}")
     if "Student and independent digital creator, Cairo" in s and r == "/": bad("home: removed text present")
+    if re.search(r"student and independent digital creator", s, re.I): bad(r + ": outdated student positioning present")
     if r == "/" and "Project Index" in s: bad("home: Project Index present")
     for im in re.findall(r"<img[^>]*>", s):
         if "alt=" not in im: bad(f"{r}: img without alt")
